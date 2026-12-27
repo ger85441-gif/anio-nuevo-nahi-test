@@ -83,6 +83,15 @@ window.APP_CONFIG = {
   WHATSAPP_PHONE: '5492475400943',
   SCRATCH_VOUCHER_URL: 'https://ger85441-gif.github.io/anio-nuevo-nahi/premio-400-robux.html',
 
-  // Texto exacto final (Escena 19)
+  // Textos exactos de la historia minimalista (Escena 18)
+  STORY_BEATS: [
+    'Hay mil lugares a los que uno puede ir.',
+    'Y mil días en los que no sabés ni dónde pararte.',
+    'Pero siempre hay un solo lugar al que quiero volver cuando termina el día.',
+    'Mi zona de confort. Mi lugar seguro.'
+  ],
+  STORY_PUNCH_TEXT: 'Esta es mi historia con vos',
+
+  // Texto exacto final (Escena 20)
   FINALE_TEXT: 'feliz año nuevo gorda, te amo mucho. att: Gero'
 };
