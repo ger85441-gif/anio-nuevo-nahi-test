@@ -432,6 +432,19 @@
       playFilteredNoise(2800 + Math.random() * 900, 1.4, 0.055, 0.065);
     },
 
+    playStoryCalm() {
+      [329.63, 440, 523.25, 659.25].forEach((f, i) => {
+        playTone(f, f * 1.003, 1.25, 'sine', 0.048, i * 0.06);
+      });
+    },
+
+    playStoryPunch() {
+      playTone(196, 196, 1.5, 'sine', 0.065, 0);
+      [392, 493.88, 587.33, 783.99, 987.77].forEach((f, i) => {
+        playTone(f, f * 1.004, 1.35, i % 2 === 0 ? 'sine' : 'triangle', 0.052, i * 0.055);
+      });
+    },
+
     playClothSwap() {
       playFilteredNoise(1100, 0.85, 0.13, 0.085, 0, 'bandpass');
       playFilteredNoise(2200, 1.2, 0.09, 0.04, 0.04, 'bandpass');
