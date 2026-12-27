@@ -1,0 +1,88 @@
+// Cambiar a false antes de enviar a Nahi
+const TEST_MODE = true;
+
+window.APP_CONFIG = {
+  TEST_MODE: TEST_MODE,
+  TARGET_ISO: '2027-01-01T00:00:00-03:00',
+
+  // Texto exacto de la carta (Escena 3)
+  LETTER_TEXT:
+    'Feliz año nuevo, mi amor. Me alegra saber que no te quedas en mi 2026 y que vas a seguir en mi vida durante 2027. sos el amor de mi vida, la carta no es muy larga, no puedo escribir nada que no sepas o que no te haya dicho antes, solamente, gracias, gracias por estar para mi en los malos y buenos momentos, gracias por aguantar mi manera de amar asfixiante y mi inmadurez, te amo muchisimo gorda.',
+
+  // Exactamente las 12 uvas (Escena 4)
+  GRAPES_LIST: [
+    'besar tu frente',
+    'abrazarte',
+    'tus ojos',
+    'tu altura',
+    'tu forma de ser (lo que más me gusta)',
+    'la paz que me das',
+    'apoyarme en tus hombros',
+    'tus mates lavados',
+    'tu habilidad de maquillar, sos la mejor',
+    'tu amor con tus gatitos',
+    'tu amor con tus hermanos',
+    'todo lo que sos'
+  ],
+
+  // Fotos reutilizadas de la página de Navidad (Escena 5)
+  PHOTOS: [
+    { id: '01', title: 'Segunda cita', img: 'images/01-segunda-cita.jpg', pos: 'center center' },
+    { id: '02', title: 'Foto de cerca', img: 'images/02-foto-de-cerca.jpg', pos: 'center center' },
+    { id: '03', title: 'Moto Moto', img: 'images/03-moto-moto.jpg', pos: 'center 30%' },
+    { id: '04', title: 'Renegar', img: 'images/04-renegar.jpg', pos: 'center 25%' },
+    { id: '05', title: 'Hermosa', img: 'images/05-hermosa.jpg', pos: 'center 25%' },
+    { id: '06', title: 'Noche', img: 'images/06-noche.jpg', pos: 'center 35%' },
+    { id: '07', title: 'Durmiendo', img: 'images/07-durmiendo.jpg', pos: 'center 30%' },
+    { id: '08', title: 'Jugando Brawl', img: 'images/08-jugando-brawl.jpg', pos: 'center 35%' },
+    { id: '09', title: 'Durmiendo yo', img: 'images/09-durmiendo-yo.jpg', pos: 'center 25%' },
+    { id: '10', title: 'River Campeón', img: 'images/10-river-campeon.jpg', pos: 'center 25%' }
+  ],
+
+  // Textos exactos del minijuego de Truco (Escena 7)
+  TRUCO_WANT_TEXT: 'Con vos quiero todo',
+  TRUCO_SECRET_CARD_TEXT: 'ya me ganaste el corazon y ahora tambien el truco, te amo.',
+
+  // Textos del minijuego de Monopoly (Escena 8)
+  MONOPOLY_JAIL_TITLE: 'Presa por robarme el corazón',
+  MONOPOLY_JAIL_CARD: 'Válida por un beso a Gero 💋',
+  MONOPOLY_BANKRUPT_TEXT: 'Ya no me queda nada, porque ya sos dueña de todo lo mío. Te amo.',
+
+  // Textos exactos del minijuego de Chinchón (Escena 9)
+  CHINCHON_GERO_LINE: 'no pude armar nada, al menos no en estas reglas.',
+  CHINCHON_LETTERS: ['T', 'E', 'A', 'M', 'O', '♡', '!'],
+
+  // Texto tierno de Moto Moto (Escena 10)
+  MOTOMOTO_FINAL_TEXT: 'Tus caricias son mimitos para mi alma. Gero me conto que le pasa lo mismo',
+
+  // Texto exacto de la Tienda de Gero (Escena 11)
+  SHOP_ERROR_TEXT: 'Error: esta compra no puede ser procesada. Razon: Ya sos dueña de eso.',
+
+  // Textos exactos de El Juicio de Bakugo (Escena 12)
+  BAKUGO_LINES: [
+    'Ese te va a llevar a las 4 de la mañana con lluvia?',
+    'Ese vive gritando',
+    'Yo te amo mas gorda te lo juro'
+  ],
+
+  // Texto exacto de Free Fire — Modo Dúo (Escena 13)
+  FF_BOOYAH_TEXT: 'Ganamos amor. gracias por levantarme cuando mas lo necesite, tanto en el free como en la vida.',
+
+  // Texto exacto de la Máquina Expendedora de Takis (Escena 14)
+  TAKIS_TICKET_TEXT: 'como podes comer esto dios pica una banda te amo aunque te agarre hemorroides en 2 meses por exceso de takis',
+
+  // Texto exacto de Tutorial de Nahi — Maquillando a Gero (Escena 15)
+  MAKEUP_SCORE_TEXT: '1000/10 — La mejor maquilladora, aunque sin nada ya sos la más hermosa.',
+
+  // Texto exacto de Adopt Me — Huevo Legendario 2027 (Escena 16)
+  ADOPTME_PET_LABEL: 'MASCOTA ÚNICA: Gero (No se tradea — Dueña: Nahi)',
+
+  // Premios del Raspa y Gana 2027 (Escena 17 — siempre sale 400 Robux)
+  SCRATCH_PRIZES: ['1 Squishy', '1 Takis', '400 Robux'],
+  SCRATCH_WINNER: '400 Robux',
+  WHATSAPP_PHONE: '5492475400943',
+  SCRATCH_VOUCHER_URL: 'https://ger85441-gif.github.io/anio-nuevo-nahi/premio-400-robux.html',
+
+  // Texto exacto final (Escena 19)
+  FINALE_TEXT: 'feliz año nuevo gorda, te amo mucho. att: Gero'
+};

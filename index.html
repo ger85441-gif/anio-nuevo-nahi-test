@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d0817" />
+  <title>Año Nuevo 2027 — Para Nahi</title>
+  <meta name="description" content="Una sorpresa interactiva de Año Nuevo para Nahi, hecha por Gero." />
+  <link rel="icon" type="image/png" href="images/favicon-n.png" />
+  <link rel="apple-touch-icon" href="images/favicon-n.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Gochi+Hand&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Ambient midnight starfield -->
+  <canvas id="bg-stars" aria-hidden="true"></canvas>
+
+  <!-- Subtle celebratory flash for countdown unlock -->
+  <div id="unlock-flash" class="unlock-flash" aria-hidden="true"></div>
+
+  <!-- Test mode toolbar (rendered only when TEST_MODE === true in js/config.js) -->
+  <div id="test-toolbar" class="test-toolbar" hidden></div>
+
+  <!-- Main sequential stage -->
+  <main id="app" class="app-stage">
+    <section id="scene-1" class="scene scene-countdown" data-scene="1" hidden aria-label="Cuenta regresiva"></section>
+    <section id="scene-2" class="scene scene-cinematic" data-scene="2" hidden aria-label="Cinemática"></section>
+    <section id="scene-3" class="scene scene-letter" data-scene="3" hidden aria-label="Carta flotante"></section>
+    <section id="scene-4" class="scene scene-grapes" data-scene="4" hidden aria-label="Las 12 uvas"></section>
+    <section id="scene-5" class="scene scene-ranking" data-scene="5" hidden aria-label="Top de fotos"></section>
+    <section id="scene-6" class="scene scene-mate3d" data-scene="6" hidden aria-label="Juego 3D con el mate"></section>
+    <section id="scene-7" class="scene scene-truco" data-scene="7" hidden aria-label="Partida de Truco contra Gero"></section>
+    <section id="scene-8" class="scene scene-monopoly" data-scene="8" hidden aria-label="Monopoly romántico contra Gero"></section>
+    <section id="scene-9" class="scene scene-chinchon" data-scene="9" hidden aria-label="Partida de Chinchón contra Gero"></section>
+    <section id="scene-10" class="scene scene-motomoto" data-scene="10" hidden aria-label="Cuidá a Moto Moto"></section>
+    <section id="scene-11" class="scene scene-shop" data-scene="11" hidden aria-label="Tienda de Gero"></section>
+    <section id="scene-12" class="scene scene-bakugo" data-scene="12" hidden aria-label="El juicio de Bakugo"></section>
+    <section id="scene-13" class="scene scene-freefire" data-scene="13" hidden aria-label="Free Fire — Modo Dúo"></section>
+    <section id="scene-14" class="scene scene-takis" data-scene="14" hidden aria-label="Máquina expendedora de Takis"></section>
+    <section id="scene-15" class="scene scene-makeup" data-scene="15" hidden aria-label="Tutorial de maquillaje de Nahi"></section>
+    <section id="scene-16" class="scene scene-adoptme" data-scene="16" hidden aria-label="Adopt Me — Huevo Legendario 2027"></section>
+    <section id="scene-17" class="scene scene-scratch" data-scene="17" hidden aria-label="Raspa y Gana 2027"></section>
+    <section id="scene-18" class="scene scene-dumpling" data-scene="18" hidden aria-label="Dumpling squishy"></section>
+    <section id="scene-19" class="scene scene-finale" data-scene="19" hidden aria-label="Final"></section>
+  </main>
+
+  <!-- Continuous background music: The Neighbourhood - Sweater Weather (no pause button) -->
+  <aside id="music-widget" class="music-widget" aria-label="Música de fondo">
+    <div id="spotify-drawer" class="spotify-drawer" hidden>
+      <iframe
+        title="Sweater Weather - The Neighbourhood en Spotify"
+        width="100%"
+        height="80"
+        frameborder="0"
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy"
+      ></iframe>
+    </div>
+
+    <div class="music-pill">
+      <div class="music-disc" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" />
+        </svg>
+      </div>
+      <div class="music-info">
+        <div class="music-title-row">
+          <span class="music-title">Sweater Weather</span>
+          <span class="music-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+        </div>
+        <span id="music-status" class="music-status">The Neighbourhood • Tocá para sonido</span>
+      </div>
+      <button id="spotify-toggle-btn" class="spotify-toggle-btn" type="button" aria-expanded="false" aria-controls="spotify-drawer" title="Respaldo Spotify" aria-label="Abrir reproductor de Spotify">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2a10 10 0 1 0 10 10A10.01 10.01 0 0 0 12 2zm4.59 14.42a.75.75 0 0 1-1.03.25c-2.82-1.72-6.37-2.11-10.55-1.16a.75.75 0 1 1-.33-1.46c4.57-1.04 8.5-.6 11.66 1.33a.75.75 0 0 1 .25 1.04zm1.47-3.27a.94.94 0 0 1-1.29.31c-3.23-1.99-8.15-2.56-11.97-1.4a.94.94 0 0 1-.54-1.8c4.36-1.32 9.79-.68 13.49 1.6a.94.94 0 0 1 .31 1.29zm.13-3.41c-3.87-2.3-10.26-2.51-13.96-1.39a1.12 1.12 0 1 1-.65-2.15c4.25-1.29 11.31-1.04 15.76 1.6a1.12 1.12 0 1 1-1.15 1.94z"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="yt-player-host" class="sr-audio-host" aria-hidden="true"></div>
+  </aside>
+
+  <script src="vendor/three.min.js" defer></script>
+  <script src="js/config.js" defer></script>
+  <script src="js/sfx.js" defer></script>
+  <script src="js/music.js" defer></script>
+  <script src="js/scene-countdown.js" defer></script>
+  <script src="js/scene-cinematic.js" defer></script>
+  <script src="js/scene-letter.js" defer></script>
+  <script src="js/scene-grapes.js" defer></script>
+  <script src="js/scene-ranking.js" defer></script>
+  <script src="js/scene-mate3d.js" defer></script>
+  <script src="js/scene-truco.js" defer></script>
+  <script src="js/scene-monopoly.js" defer></script>
+  <script src="js/scene-chinchon.js" defer></script>
+  <script src="js/scene-motomoto.js" defer></script>
+  <script src="js/scene-shop.js" defer></script>
+  <script src="js/scene-bakugo.js" defer></script>
+  <script src="js/scene-freefire.js" defer></script>
+  <script src="js/scene-takis.js" defer></script>
+  <script src="js/scene-makeup.js" defer></script>
+  <script src="js/scene-adoptme.js" defer></script>
+  <script src="js/scene-scratch.js" defer></script>
+  <script src="js/scene-dumpling.js" defer></script>
+  <script src="js/scene-finale.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
