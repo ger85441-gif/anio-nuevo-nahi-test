@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#050507" />
+  <title>Cuando no estás</title>
+  <link rel="icon" type="image/png" href="images/favicon-n.png" />
+  <link rel="stylesheet" href="css/cuando-no-estas.css" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; height: 100dvh; overflow: hidden; background: #050507; }
+  </style>
+</head>
+<body>
+  <script src="js/scene-cuando-no-estas.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const api = window.createCuandoNoEstas(document.body, { mode: 'standalone' });
+      api.mount();
+    });
+  </script>
+</body>
+</html>
