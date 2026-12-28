@@ -571,6 +571,8 @@
         <span class="cne-start-sub">Subí un poquito el volumen 🎧</span>
       </div>
 
+      <p class="cne-end-quote" id="cne-end-quote">Eso significa un solo mensaje</p>
+
       <div class="cne-end-bar ${isStandalone ? 'is-standalone' : ''}" id="cne-end-bar">
         ${isStandalone ? '' : '<button type="button" class="cne-end-btn is-primary" id="cne-next-btn">Seguir →</button>'}
         <button type="button" class="cne-end-btn" id="cne-replay-btn">↻ Ver de nuevo</button>
@@ -588,6 +590,7 @@
     const imgEl = root.querySelector('#cne-perfil-img');
     const startOverlayEl = root.querySelector('#cne-start-overlay');
     const startBtn = root.querySelector('#cne-start-btn');
+    const endQuoteEl = root.querySelector('#cne-end-quote');
     const endBarEl = root.querySelector('#cne-end-bar');
     const replayBtn = root.querySelector('#cne-replay-btn');
     const nextBtn = root.querySelector('#cne-next-btn');
@@ -783,7 +786,6 @@
     let warReflCam = null;
     let warWaterMesh = null;
     let warWaterMat = null;
-    let warHandsGroup = null;
     let warBlastLight = null;
     let warFireMeshes = [];
     let warSmokeSprites = [];
@@ -1145,47 +1147,6 @@
         warTracers.push({ mesh: tm, y: 2.2 + i * 0.7, z: -10 - i * 2.2, speed: 14 + i * 3, phase: i * 0.37 });
       }
 
-      // First-Person 3D Shaded Forearms & Hands framed inside portrait 390x844 frustum
-      warHandsGroup = new THREE.Group();
-      const sleeveMat = new THREE.MeshStandardMaterial({ color: 0x2a201b, emissive: 0x0b0604, roughness: 0.92, metalness: 0.04 });
-      const cuffMat = new THREE.MeshStandardMaterial({ color: 0x3b2d24, emissive: 0x0e0805, roughness: 0.9 });
-      const skinMat = new THREE.MeshStandardMaterial({ color: 0xa46d50, emissive: 0x211008, roughness: 0.65, metalness: 0.04 });
-      [-1, 1].forEach((side) => {
-        const arm = new THREE.Group();
-        arm.position.set(side * 0.102, -0.222, -0.46);
-        arm.rotation.set(0.38, side * -0.32, side * -0.22);
-        arm.scale.setScalar(0.58);
-
-        const sleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.060, 0.082, 0.48, 12), sleeveMat);
-        sleeve.rotation.x = Math.PI / 2;
-        sleeve.position.set(0, -0.02, 0.15);
-        arm.add(sleeve);
-
-        const cuff = new THREE.Mesh(new THREE.CylinderGeometry(0.063, 0.065, 0.055, 12), cuffMat);
-        cuff.rotation.x = Math.PI / 2;
-        cuff.position.set(0, -0.014, -0.05);
-        arm.add(cuff);
-
-        const palm = new THREE.Mesh(new THREE.SphereGeometry(0.062, 10, 8), skinMat);
-        palm.scale.set(0.92, 0.36, 1.05);
-        palm.position.set(0, 0.0, -0.105);
-        arm.add(palm);
-
-        for (let f = 0; f < 4; f++) {
-          const fingerLen = f === 0 || f === 3 ? 0.072 : 0.086;
-          const finger = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.015, fingerLen, 8), skinMat);
-          finger.rotation.x = Math.PI / 2 + 0.24;
-          finger.position.set(-0.036 + f * 0.024, -0.01, -0.165 - fingerLen * 0.22);
-          arm.add(finger);
-        }
-        const thumb = new THREE.Mesh(new THREE.CylinderGeometry(0.013, 0.017, 0.064, 8), skinMat);
-        thumb.rotation.set(Math.PI / 2 + 0.1, 0, side * 0.72);
-        thumb.position.set(-side * 0.058, -0.008, -0.11);
-        arm.add(thumb);
-
-        warHandsGroup.add(arm);
-      });
-      warCam.add(warHandsGroup);
       warScene.add(warCam);
     }
 
@@ -1666,14 +1627,6 @@
         fallEase * 0.72 + Math.sin(t * 2.6) * 0.018 * walkAmp
       );
 
-      // First-person hands bobbing & slipping on fall
-      warHandsGroup.position.set(
-        Math.sin(t * 5.2) * 0.018 * walkAmp,
-        Math.abs(Math.cos(t * 5.2)) * 0.022 * walkAmp + flinch * 0.14 - fallEase * 0.48,
-        0
-      );
-      warHandsGroup.visible = fallEase < 0.96;
-
       // Grading parameters
       const fadeK = smoothstep(9.0, 15.8, Math.min(t, 16.0));
       const glitchAmt = glitchOverride != null ? glitchOverride : 0.0;
@@ -1778,6 +1731,7 @@
     let notiShown = false;
     let transitionStarted = false;
     let peaceEntered = false;
+    let endQuoteShown = false;
     let endBarShown = false;
     let seekOffset = null;
 
@@ -1855,7 +1809,11 @@
         glowEl.style.opacity = (1 - smoothstep(0.0, 1.05, peaceT)).toFixed(3);
         setEyelids(1 - smoothstep(0.15, 1.5, peaceT));
 
-        if (peaceT >= 4.4 && !endBarShown) {
+        if (peaceT >= 4.2 && !endQuoteShown) {
+          endQuoteShown = true;
+          endQuoteEl.classList.add('is-visible');
+        }
+        if (peaceT >= 4.8 && !endBarShown) {
           endBarShown = true;
           endBarEl.classList.add('is-visible');
         }
@@ -1908,10 +1866,12 @@
       notiShown = false;
       transitionStarted = false;
       peaceEntered = false;
+      endQuoteShown = false;
       endBarShown = false;
       seekOffset = null;
       glitchEl.classList.remove('is-active');
       notiEl.classList.remove('is-show', 'is-glitch', 'is-dissolve');
+      endQuoteEl.classList.remove('is-visible');
       endBarEl.classList.remove('is-visible');
       glowEl.style.opacity = '0';
       setEyelids(0);
