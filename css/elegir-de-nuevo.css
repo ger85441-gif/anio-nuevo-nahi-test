@@ -1,0 +1,279 @@
+/* =====================================================================
+   Si pudiera elegir de nuevo — Two Lights Crossing on 20 · 10
+   Scene 21 in Año Nuevo 2027 (mobile-first 390×844)
+===================================================================== */
+.scene-edn {
+  position: fixed;
+  inset: 0;
+  padding: 0 !important;
+  overflow: hidden !important;
+  background: #060713;
+}
+
+.edn-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Plus Jakarta Sans', sans-serif;
+}
+
+.edn-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 1;
+}
+
+.edn-stage {
+  position: relative;
+  z-index: 5;
+  height: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: max(4rem, calc(env(safe-area-inset-top) + 3.4rem)) 1.35rem max(5.2rem, calc(env(safe-area-inset-bottom) + 4.8rem));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+/* Header */
+.edn-header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.42rem;
+  transition: opacity 0.8s ease;
+}
+
+.edn-root.is-united .edn-header {
+  opacity: 0.4;
+}
+
+.edn-eyebrow {
+  padding: 0.24rem 0.78rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: rgba(226, 232, 240, 0.86);
+  background: rgba(15, 20, 42, 0.62);
+  border: 1px solid rgba(255, 224, 195, 0.26);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.edn-caption {
+  margin: 0;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.3rem, 5.8vw, 1.65rem);
+  font-weight: 700;
+  color: #f8fafc;
+  text-shadow: 0 2px 18px rgba(6, 7, 19, 0.8);
+  transition: opacity 0.35s ease;
+}
+
+/* Center interactive area: hold ring vs united reveal */
+.edn-center {
+  position: relative;
+  width: 100%;
+  flex: 1 1 auto;
+  display: grid;
+  place-items: center;
+}
+
+.edn-hold-wrap {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.edn-root.is-united .edn-hold-wrap {
+  opacity: 0;
+  transform: scale(1.22);
+  pointer-events: none;
+}
+
+.edn-hold-btn {
+  position: relative;
+  width: 104px;
+  height: 104px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 210, 175, 0.14) 0%, rgba(255, 126, 182, 0.04) 58%, transparent 72%);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: none;
+  outline: none;
+  transition: transform 0.22s ease;
+}
+
+.edn-root.is-holding .edn-hold-btn {
+  transform: scale(0.95);
+}
+
+.edn-ring-svg {
+  position: absolute;
+  inset: 0;
+  width: 104px;
+  height: 104px;
+  transform: rotate(-90deg);
+}
+
+.edn-ring-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.18);
+  stroke-width: 2.5;
+}
+
+.edn-ring-fg {
+  fill: none;
+  stroke: url(#ednRingGrad);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-dasharray: 289.03;
+  stroke-dashoffset: 289.03;
+  filter: drop-shadow(0 0 8px rgba(255, 198, 150, 0.7));
+}
+
+.edn-core-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, #ffd49c 55%, #ff7eb6 100%);
+  box-shadow:
+    0 0 18px rgba(255, 210, 150, 0.9),
+    0 0 38px rgba(255, 126, 182, 0.55);
+  animation: ednCorePulse 1.8s ease-in-out infinite;
+}
+
+.edn-root.is-holding .edn-core-dot {
+  animation: none;
+  transform: scale(1.28);
+}
+
+@keyframes ednCorePulse {
+  0%, 100% { transform: scale(0.92); opacity: 0.85; }
+  50% { transform: scale(1.18); opacity: 1; }
+}
+
+.edn-hold-hint {
+  margin: 0;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: rgba(241, 245, 249, 0.86);
+  text-shadow: 0 1px 10px rgba(6, 7, 19, 0.85);
+  letter-spacing: 0.01em;
+}
+
+/* United Reveal */
+.edn-reveal {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  opacity: 0;
+  transform: translateY(14px) scale(0.92);
+  transition: opacity 0.95s ease 0.18s, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.18s;
+  pointer-events: none;
+}
+
+.edn-root.is-united .edn-reveal {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.edn-date {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.4rem, 11vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #fff6ea;
+  text-shadow:
+    0 0 28px rgba(255, 198, 150, 0.85),
+    0 0 54px rgba(255, 126, 182, 0.55);
+  padding-left: 0.16em;
+}
+
+.edn-quote {
+  margin: 0;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.18rem, 5.2vw, 1.48rem);
+  font-weight: 600;
+  line-height: 1.4;
+  color: #fffaf5;
+  text-align: center;
+  text-wrap: balance;
+  max-width: 330px;
+  text-shadow:
+    0 2px 16px rgba(10, 8, 28, 0.78),
+    0 0 28px rgba(255, 175, 148, 0.25);
+}
+
+/* Bottom Actions */
+.edn-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity 0.65s ease 0.55s, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.55s;
+}
+
+.edn-root.is-united .edn-actions {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.edn-btn {
+  min-height: 44px;
+  padding: 0.58rem 1.2rem;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  border: 1.5px solid rgba(255, 255, 255, 0.84);
+  transition: transform 0.12s ease, opacity 0.2s ease;
+}
+
+.edn-btn:active {
+  transform: scale(0.96);
+}
+
+.edn-btn-primary {
+  background: linear-gradient(135deg, #ff6fa5 0%, #f43f5e 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(244, 63, 94, 0.38);
+}
+
+.edn-btn-secondary {
+  background: rgba(24, 18, 46, 0.62);
+  color: #fff8f2;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
