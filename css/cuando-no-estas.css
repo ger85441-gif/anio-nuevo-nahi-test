@@ -1,0 +1,379 @@
+/* =====================================================================
+   Cuando no estás — Cinematic First-Person Experience
+   Shared by standalone cuando-no-estas.html and Scene 18 in index.html
+===================================================================== */
+.cne-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #050507;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Plus Jakarta Sans', sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.scene-cne {
+  position: fixed;
+  inset: 0;
+  padding: 0 !important;
+  overflow: hidden !important;
+  background: #050507;
+}
+
+.cne-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  will-change: filter, transform;
+  transform-origin: center center;
+}
+
+/* Brief Matrix-breaking chromatic glitch flash overlay */
+.cne-glitch {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: screen;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.08) 0px,
+      rgba(255, 255, 255, 0.08) 2px,
+      transparent 2px,
+      transparent 5px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 50, 90, 0.25) 0%,
+      transparent 25%,
+      transparent 75%,
+      rgba(60, 220, 255, 0.28) 100%
+    );
+}
+
+.cne-glitch.is-active {
+  animation: cneGlitchBurst 0.36s steps(2, end) forwards;
+}
+
+@keyframes cneGlitchBurst {
+  0% { opacity: 0.95; transform: translateX(-10px) scaleY(1.02); filter: hue-rotate(25deg); }
+  22% { opacity: 0.8; transform: translateX(12px) skewX(-6deg); filter: hue-rotate(-35deg); }
+  45% { opacity: 0.65; transform: translateX(-6px) skewX(3deg); }
+  70% { opacity: 0.4; transform: translateX(4px); }
+  100% { opacity: 0; transform: translateX(0); }
+}
+
+/* Soft realistic heavy eyelids (above canvas, below notification) */
+.cne-lid {
+  position: absolute;
+  left: -14%;
+  width: 128%;
+  height: 62%;
+  background: #000000;
+  filter: blur(22px);
+  z-index: 4;
+  pointer-events: none;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+.cne-lid-top {
+  top: -66%;
+}
+
+.cne-lid-bot {
+  bottom: -66%;
+}
+
+/* Luminous white-gold bloom expanding from the notification */
+.cne-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle at 50% max(72px, calc(env(safe-area-inset-top) + 64px)),
+    #ffffff 0%,
+    #fff9e8 30%,
+    #ffe8ef 65%,
+    #ffffff 100%
+  );
+  will-change: opacity, transform;
+}
+
+/* Frosted liquid-glass WhatsApp notification (above everything!) */
+.cne-noti {
+  position: absolute;
+  z-index: 7;
+  top: max(18px, calc(env(safe-area-inset-top) + 14px));
+  left: 50%;
+  width: min(92vw, 372px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.78) 0%, rgba(236, 240, 246, 0.68) 100%);
+  backdrop-filter: blur(22px) saturate(175%);
+  -webkit-backdrop-filter: blur(22px) saturate(175%);
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 20px 54px rgba(0, 0, 0, 0.55),
+    0 0 38px rgba(255, 255, 255, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  transform: translate3d(-50%, -220%, 0) scale(0.94);
+  opacity: 0;
+  transition:
+    transform 0.62s cubic-bezier(0.18, 1.28, 0.34, 1),
+    opacity 0.38s ease,
+    filter 0.45s ease;
+  pointer-events: none;
+}
+
+.cne-noti.is-in-scene {
+  top: max(48px, calc(env(safe-area-inset-top) + 42px));
+}
+
+.cne-noti.is-show {
+  transform: translate3d(-50%, 0, 0) scale(1);
+  opacity: 1;
+}
+
+.cne-noti.is-glitch {
+  animation: cneNotiGlitch 0.32s steps(2, end);
+}
+
+.cne-noti.is-dissolve {
+  transform: translate3d(-50%, -10px, 0) scale(1.06);
+  opacity: 0;
+  filter: blur(6px) brightness(1.6);
+}
+
+@keyframes cneNotiGlitch {
+  0% { filter: drop-shadow(-4px 0 0 rgba(255, 50, 90, 0.7)) drop-shadow(4px 0 0 rgba(50, 220, 255, 0.7)); }
+  40% { filter: drop-shadow(3px 0 0 rgba(255, 50, 90, 0.55)) drop-shadow(-3px 0 0 rgba(50, 220, 255, 0.55)); }
+  100% { filter: none; }
+}
+
+.cne-noti-avatar {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+}
+
+.cne-noti-avatar img {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+}
+
+.cne-noti-avatar-fallback {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #f472b6, #a855f7);
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.cne-wa-badge {
+  position: absolute;
+  right: -3px;
+  bottom: -2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #40ea78 0%, #16b853 100%);
+  border: 2px solid #ffffff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+}
+
+.cne-wa-badge svg {
+  width: 11px;
+  height: 11px;
+  display: block;
+  color: #fff;
+}
+
+.cne-noti-body {
+  flex: 1;
+  min-width: 0;
+  color: #111827;
+  text-align: left;
+}
+
+.cne-noti-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cne-noti-name {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #0b0f17;
+  letter-spacing: -0.01em;
+}
+
+.cne-noti-time {
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: #4b5563;
+  flex-shrink: 0;
+}
+
+.cne-noti-msg {
+  margin: 2px 0 0;
+  font-size: 0.94rem;
+  font-weight: 500;
+  line-height: 1.28;
+  color: #1f2937;
+}
+
+/* Start Button Overlay */
+.cne-start-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 2rem;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(120, 32, 22, 0.36) 0%, rgba(10, 8, 12, 0.94) 68%),
+    #050507;
+  transition: opacity 0.45s ease;
+}
+
+.cne-start-overlay.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cne-start-kicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 224, 210, 0.68);
+}
+
+.cne-start-title {
+  margin: 0;
+  font-family: Georgia, 'Playfair Display', serif;
+  font-style: italic;
+  font-size: clamp(1.9rem, 8.2vw, 2.5rem);
+  font-weight: 700;
+  color: #fff6ee;
+  text-align: center;
+  text-shadow: 0 6px 28px rgba(180, 52, 24, 0.45);
+}
+
+.cne-start-btn {
+  margin-top: 0.4rem;
+  min-height: 52px;
+  padding: 0.85rem 1.85rem;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 228, 206, 0.65);
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #fff9f2;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45), 0 0 24px rgba(255, 130, 90, 0.18);
+  transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+.cne-start-btn:hover,
+.cne-start-btn:active {
+  background: rgba(255, 255, 255, 0.22);
+  transform: scale(0.975);
+}
+
+.cne-start-sub {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: rgba(255, 232, 220, 0.56);
+  text-align: center;
+}
+
+/* Peace Ending Controls (cleared nicely above #music-widget) */
+.cne-end-bar {
+  position: absolute;
+  left: 50%;
+  bottom: max(4.85rem, calc(env(safe-area-inset-bottom) + 4.25rem));
+  transform: translate3d(-50%, 14px, 0);
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  flex-wrap: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.cne-end-bar.is-standalone {
+  bottom: max(2rem, calc(env(safe-area-inset-bottom) + 1.4rem));
+}
+
+.cne-end-bar.is-visible {
+  opacity: 1;
+  transform: translate3d(-50%, 0, 0);
+  pointer-events: auto;
+}
+
+.cne-end-btn {
+  min-height: 44px;
+  padding: 0.58rem 1.2rem;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.86);
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #1f2937;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  touch-action: manipulation;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.16);
+  transition: transform 0.12s ease, background-color 0.18s ease;
+}
+
+.cne-end-btn.is-primary {
+  background: linear-gradient(135deg, #ff6fa5 0%, #f43f5e 100%);
+  border-color: rgba(255, 255, 255, 0.92);
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(244, 63, 94, 0.35);
+}
+
+.cne-end-btn:active {
+  transform: scale(0.96);
+}
