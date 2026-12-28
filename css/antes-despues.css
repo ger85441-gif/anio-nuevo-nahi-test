@@ -1,0 +1,443 @@
+/* =====================================================================
+   Antes y después del 20 de octubre — Tactile Split-World Slider
+   Scene 20 in Año Nuevo 2027 (mobile-first 390×844)
+===================================================================== */
+.scene-ad {
+  position: fixed;
+  inset: 0;
+  padding: 0 !important;
+  overflow: hidden !important;
+  background: #0a0c10;
+}
+
+.ad-root {
+  --ad-pct: 8%;
+  --ad-warmth: 0;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Plus Jakarta Sans', sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+}
+
+.ad-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 1;
+}
+
+/* Soft luminous vertical seam splitting monochrome vs warm color */
+.ad-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--ad-pct, 8%);
+  width: 2px;
+  transform: translateX(-50%);
+  z-index: 4;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 224, 185, 0.25) 0%,
+    rgba(255, 232, 200, 0.96) 28%,
+    rgba(255, 210, 175, 0.98) 55%,
+    rgba(255, 224, 185, 0.35) 100%
+  );
+  box-shadow:
+    0 0 18px rgba(255, 200, 145, 0.9),
+    0 0 42px rgba(255, 160, 128, 0.55);
+  opacity: 0.92;
+  transition: opacity 0.6s ease;
+}
+
+.ad-root.is-complete .ad-divider {
+  opacity: 0;
+}
+
+/* Centered mobile-first stage cleared between test toolbar and music widget */
+.ad-stage {
+  position: relative;
+  z-index: 5;
+  height: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: max(4rem, calc(env(safe-area-inset-top) + 3.4rem)) 1.15rem max(5.2rem, calc(env(safe-area-inset-bottom) + 4.8rem));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+/* Header: eyebrow pill + serif title */
+.ad-header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.38rem;
+  flex-shrink: 0;
+}
+
+.ad-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.78rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #cbd5e1;
+  background: rgba(18, 22, 30, 0.68);
+  border: 1px solid rgba(148, 163, 184, 0.32);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: background 0.45s ease, border-color 0.45s ease, color 0.45s ease, box-shadow 0.45s ease;
+}
+
+.ad-root.is-warm .ad-eyebrow {
+  color: #fff3e6;
+  background: rgba(255, 160, 130, 0.22);
+  border-color: rgba(255, 210, 180, 0.62);
+  box-shadow: 0 0 20px rgba(255, 175, 138, 0.32);
+}
+
+.ad-title {
+  margin: 0;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.48rem, 6.6vw, 1.95rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: #e2e8f0;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+  transition: color 0.45s ease, text-shadow 0.45s ease;
+}
+
+.ad-root.is-warm .ad-title {
+  color: #fff8f0;
+  text-shadow:
+    0 2px 16px rgba(92, 22, 46, 0.55),
+    0 0 28px rgba(255, 195, 150, 0.32);
+}
+
+/* Stack of 3 before/after contrast cards */
+.ad-cards {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.68rem;
+  flex: 1 1 auto;
+  justify-content: center;
+  min-height: 0;
+}
+
+.ad-card {
+  position: relative;
+  width: 100%;
+  min-height: 82px;
+  padding: 0.85rem 1rem;
+  border-radius: 18px;
+  background: rgba(18, 21, 28, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.36);
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+  transition:
+    background 0.55s ease,
+    border-color 0.55s ease,
+    box-shadow 0.55s ease,
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ad-card.is-lit {
+  background: linear-gradient(135deg, rgba(255, 240, 228, 0.2) 0%, rgba(244, 114, 182, 0.16) 100%);
+  border-color: rgba(255, 210, 184, 0.62);
+  box-shadow:
+    0 12px 30px rgba(76, 18, 42, 0.34),
+    0 0 24px rgba(255, 186, 148, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34);
+  transform: translateY(-2px);
+}
+
+.ad-text {
+  grid-area: 1 / 1;
+  margin: 0;
+  font-size: clamp(0.88rem, 3.85vw, 0.96rem);
+  line-height: 1.38;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.ad-before {
+  color: #cbd5e1;
+  font-weight: 500;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ad-before .ad-label {
+  color: #94a3b8;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  display: block;
+  margin-bottom: 0.18rem;
+}
+
+.ad-after {
+  color: #fff8f3;
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.ad-after .ad-label {
+  color: #ffd6b5;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 0.88rem;
+  letter-spacing: 0.02em;
+  display: block;
+  margin-bottom: 0.14rem;
+}
+
+.ad-card.is-lit .ad-before {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+.ad-card.is-lit .ad-after {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Closing emotional beat revealed at 100% */
+.ad-closing {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  opacity: 0;
+  transform: translateY(12px) scale(0.96);
+  transition: opacity 0.75s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  flex-shrink: 0;
+}
+
+.ad-closing.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.ad-date-pill {
+  padding: 0.22rem 0.78rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  color: #fff8ef;
+  background: rgba(72, 22, 44, 0.42);
+  border: 1px solid rgba(255, 228, 206, 0.78);
+  box-shadow: 0 4px 20px rgba(82, 18, 40, 0.28);
+}
+
+.ad-closing-line {
+  margin: 0;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.16rem, 5.2vw, 1.42rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: #fffaf4;
+  text-shadow:
+    0 2px 12px rgba(68, 16, 36, 0.62),
+    0 4px 26px rgba(68, 16, 36, 0.36);
+}
+
+/* Bottom tactile slider + post-completion actions */
+.ad-controls {
+  position: relative;
+  width: 100%;
+  min-height: 82px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  flex-shrink: 0;
+  pointer-events: auto;
+}
+
+.ad-slider-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.ad-root.is-complete .ad-slider-wrap {
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+}
+
+.ad-hint {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: rgba(226, 232, 240, 0.85);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+  transition: opacity 0.35s ease;
+}
+
+.ad-root.has-dragged .ad-hint {
+  opacity: 0.38;
+}
+
+.ad-track {
+  position: relative;
+  width: 100%;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+}
+
+.ad-track:active {
+  cursor: grabbing;
+}
+
+.ad-track-rail {
+  position: relative;
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.24);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  overflow: hidden;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.ad-track-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--ad-pct, 8%);
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f472b6 0%, #fb923c 60%, #fde68a 100%);
+  box-shadow: 0 0 18px rgba(251, 146, 60, 0.65);
+}
+
+.ad-thumb {
+  position: absolute;
+  left: var(--ad-pct, 8%);
+  top: 50%;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #fff5eb 0%, #ffd4b8 100%);
+  color: #9d174d;
+  border: 2px solid #ffffff;
+  box-shadow:
+    0 6px 20px rgba(0, 0, 0, 0.38),
+    0 0 24px rgba(255, 184, 140, 0.72);
+  pointer-events: none;
+  animation: adThumbPulse 1.9s ease-in-out infinite;
+}
+
+.ad-root.is-dragging .ad-thumb,
+.ad-root.is-complete .ad-thumb {
+  animation: none;
+}
+
+.ad-thumb svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+
+@keyframes adThumbPulse {
+  0%, 100% {
+    box-shadow:
+      0 6px 20px rgba(0, 0, 0, 0.38),
+      0 0 20px rgba(255, 184, 140, 0.62);
+  }
+  50% {
+    box-shadow:
+      0 6px 22px rgba(0, 0, 0, 0.42),
+      0 0 34px rgba(255, 206, 155, 0.95);
+  }
+}
+
+.ad-end-actions {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.58rem;
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity 0.55s ease 0.2s, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+}
+
+.ad-root.is-complete .ad-end-actions {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.ad-btn {
+  min-height: 44px;
+  padding: 0.58rem 1.18rem;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  border: 1.5px solid rgba(255, 255, 255, 0.82);
+  transition: transform 0.12s ease, opacity 0.2s ease;
+}
+
+.ad-btn:active {
+  transform: scale(0.96);
+}
+
+.ad-btn-primary {
+  background: linear-gradient(135deg, #ff6fa5 0%, #f43f5e 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(244, 63, 94, 0.38);
+}
+
+.ad-btn-secondary {
+  background: rgba(68, 22, 42, 0.44);
+  border-color: rgba(255, 244, 232, 0.85);
+  color: #fffaf4;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
