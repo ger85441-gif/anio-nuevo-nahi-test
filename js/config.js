@@ -83,6 +83,76 @@ window.APP_CONFIG = {
   WHATSAPP_PHONE: '5492475400943',
   SCRATCH_VOUCHER_URL: 'https://ger85441-gif.github.io/anio-nuevo-nahi/premio-400-robux.html',
 
-  // Texto exacto final (Escena 20)
+  // Texto exacto final (Escena 23)
   FINALE_TEXT: 'feliz año nuevo gorda, te amo mucho. att: Gero'
+};
+
+// Configuración editable del juego point-and-click "Rescatá a Gero" (Escena 19)
+window.RESCATE_CONFIG = {
+  // Código de 4 números del cofre del castillo (la pista del escenario lo usa automáticamente)
+  CHEST_CODE: '2010',
+  CHEST_CLUE_TEXT: 'El día en que empezó todo lo bueno:',
+  CHEST_CLUE_SUB: 'Día / Mes',
+
+  VICTORY_TEXT: 'SALVASTE A GERO, Y EN EL JUEGO TAMBIEN!',
+
+  ROOMS: {
+    bedroom: 'Habitación',
+    plaza: 'Plaza',
+    castle: 'Castillo',
+    cell: 'Celda'
+  },
+
+  ITEMS: {
+    key: { name: 'Llave dorada', tip: 'Abrir el cajón' },
+    food: { name: 'Semillas', tip: 'Darle al pájaro' },
+    net: { name: 'Red', tip: 'Sacar de la fuente' },
+    fullHeart: { name: 'Corazón entero', tip: 'Entregar a Gero' }
+  },
+
+  DIALOGUES: {
+    intro: '¡Gero está encerrado y su corazón se partió en 5! Voy a juntar las partes y rescatarlo.',
+    pillowHeart: '¡Sí! Había una parte del corazón abajo de la almohada. ¿Por qué duerme sobre esto?',
+    pillowEmpty: 'Solo queda una pelusa con forma de Takis. Nada más por acá.',
+    paintingKey: '¡Qué cuadro más torcido! ¡Mirá, escondía una llave dorada atrás!',
+    paintingDone: 'Ahora está derecho. Mi lado perfeccionista agradece.',
+    drawerLocked: 'Está cerrado con llave. Voy a tener que revisar la pieza.',
+    drawerUnlock: '¡Adentro del cajón! Ya tengo otra parte del corazón.',
+    drawerEmpty: 'Cajón vacío… excepto por dos medias que no hacen par.',
+    slipperJoke: 'La chancla táctica. Mejor la dejo ahí, todavía no me hizo nada.',
+    foodPickup: '¡Un paquete de semillas! Perfecto para negociar con la mafia emplumada.',
+    netPickup: 'Una red de mariposas. Me sirve para pescar cosas sospechosas.',
+    birdNoFood: '¡Eh, pájaro! Soltá eso. Parece que no negocia sin comida.',
+    birdWrongItem: 'El pájaro me miró con cara de "¿en serio me das eso?"',
+    birdTrade: '¡Trato hecho! Te di semillas y me diste la parte del corazón. Buen servicio.',
+    birdDone: 'Está pancho digiriendo. Ya no tiene nada brillante.',
+    fountainNoNet: 'Veo algo brillando en el fondo… ¡pero el agua está helada! Necesito algo para sacarlo.',
+    fountainWrongItem: 'No creo que eso sirva para pescar adentro de la fuente.',
+    fountainFish: '¡La pesqué! Una parte más del corazón, apenas mojada.',
+    fountainDone: 'Ahora solo hay monedas y deseos que probablemente digan "más Robux".',
+    clueReadPrefix: '¡Mirá el estandarte! Dice:',
+    chestWrongCode: 'Nop, ese código no abre. Probá leyendo el estandarte de la pared.',
+    chestUnlock: '¡CLICK! ¡La última parte del corazón de Gero!',
+    chestEmpty: 'El cofre ya está abierto y vacío.',
+    doorLocked: 'La puerta gigante tiene un candado con forma de corazón. Me faltan partes.',
+    doorOpenNow: '¡La puerta del castillo se abrió! Vamos a sacar a Gero.',
+    heartComplete: '¡EL CORAZÓN ESTÁ COMPLETO! Brilló tanto que se abrió la puerta del castillo.',
+    cellSadGero: 'Nahi… pensé que nadie iba a venir… hace un frío bárbaro acá.',
+    cellDeliver: 'Tomá, gordo. Junté las 5 partes de tu corazón. ¡Vamonos de acá!',
+    cellHappyGero: '¡NAHI! ¡Me salvaste el corazón entero! Te amo muchísimo, gorda.'
+  },
+
+  HINTS: {
+    pillow: 'Pista: Revisá debajo de la almohada de la cama en la Habitación.',
+    key: 'Pista: Ese cuadro torcido de la Habitación esconde algo atrás…',
+    drawer: 'Pista: Seleccioná la Llave dorada abajo y tocá el cajón de la mesa de luz.',
+    food: 'Pista: En la Plaza hay una bolsa de semillas sobre el banco.',
+    bird: 'Pista: Seleccioná las Semillas y dáselas al pájaro del árbol en la Plaza.',
+    net: 'Pista: En la Plaza hay una red escondida entre los arbustos.',
+    fountain: 'Pista: Seleccioná la Red y usala en la fuente de la Plaza.',
+    clue: 'Pista: En el Castillo, mirá el estandarte de la pared para ver el código del cofre.',
+    chest: 'Pista: Tocá el cofre del Castillo e ingresá el código de 4 números del estandarte.',
+    door: 'Pista: ¡Ya tenés las 5 partes! Entrá por la puerta abierta del Castillo.',
+    deliver: 'Pista: Tocá a Gero (o las rejas de la celda) para entregarle su corazón completo.'
+  }
 };
