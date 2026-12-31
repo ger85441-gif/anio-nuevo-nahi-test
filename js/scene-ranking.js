@@ -3,17 +3,18 @@
 
   function createRankingScene(el, ctx) {
     let order = window.APP_CONFIG.PHOTOS.slice();
+    const totalPhotos = order.length;
 
     el.innerHTML =
       '<div class="rank-stage">' +
       '  <div class="rank-header">' +
-      '    <span class="eyebrow">Tu Top 10</span>' +
+      `    <span class="eyebrow">♥ Tu Top ${totalPhotos} ♥</span>` +
       '    <h2 class="scene-heading">Ordená nuestras fotos</h2>' +
-      '    <p class="scene-sub">Arrastrá desde las barritas (≡) con el dedo para armar tu ranking del 1 al 10</p>' +
+      `    <p class="scene-sub">Arrastrá desde las barritas (≡) con el dedo para armar tu ranking del 1 al ${totalPhotos}</p>` +
       '  </div>' +
-      '  <ul id="rank-list" class="rank-list" aria-label="Lista de fotos ordenable del 1 al 10"></ul>' +
+      `  <ul id="rank-list" class="rank-list" aria-label="Lista de fotos ordenable del 1 al ${totalPhotos}"></ul>` +
       '  <div class="rank-footer">' +
-      '    <button id="rank-confirm" class="primary-btn" type="button">Confirmar mi Top 10 ✨</button>' +
+      `    <button id="rank-confirm" class="primary-btn" type="button">♥ Confirmar mi Top ${totalPhotos} ♥</button>` +
       '  </div>' +
       '</div>' +
       '<div id="rank-spotlight" class="rank-spotlight" hidden>' +
@@ -258,6 +259,10 @@
         handle.addEventListener('pointerdown', (e) => startDrag(li, e));
 
         li.appendChild(badge);
+        const washi = document.createElement('span');
+        washi.className = 'rank-washi';
+        washi.setAttribute('aria-hidden', 'true');
+        li.appendChild(washi);
         li.appendChild(thumbBtn);
         li.appendChild(info);
         li.appendChild(handle);
