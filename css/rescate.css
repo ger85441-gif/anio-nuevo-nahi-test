@@ -1,0 +1,842 @@
+/* =====================================================================
+   Rescatá a Gero — Classic Inka Games 2D Point-and-Click
+   Scene 19 in Año Nuevo 2027 (mobile portrait + landscape + desktop)
+===================================================================== */
+.scene-rescate {
+  position: fixed;
+  inset: 0;
+  padding: 0 !important;
+  overflow: hidden !important;
+  background: radial-gradient(circle at 50% 35%, #2b1f3d 0%, #161022 100%);
+}
+
+.rc-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: max(2.85rem, calc(env(safe-area-inset-top) + 2.55rem)) 0.5rem max(4.35rem, calc(env(safe-area-inset-bottom) + 3.9rem));
+  box-sizing: border-box;
+  gap: 0.6rem;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Chunky cartoon HUD bar */
+.rc-hud {
+  width: 100%;
+  max-width: 760px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+  padding: 0.36rem 0.5rem;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #ffe7a8 0%, #f4c369 100%);
+  border: 3px solid #1a1423;
+  box-shadow: 0 4px 0 #1a1423;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+.rc-rooms {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.rc-room-btn {
+  min-width: 34px;
+  height: 32px;
+  padding: 0 0.4rem;
+  border-radius: 10px;
+  border: 2.5px solid #1a1423;
+  background: #fff8e7;
+  color: #1a1423;
+  font-size: 0.78rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.18rem;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 2px 0 #1a1423;
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+
+.rc-room-btn[hidden] {
+  display: none !important;
+}
+
+.rc-room-btn.is-active {
+  background: #ff6fa5;
+  color: #ffffff;
+}
+
+.rc-room-btn.is-cell-open {
+  background: #fde047;
+  animation: rcPulseGold 1.1s ease-in-out infinite;
+}
+
+.rc-room-btn:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+.rc-room-label {
+  display: none;
+}
+
+@media (min-width: 620px) {
+  .rc-room-label { display: inline; }
+}
+
+/* 5-Piece Reconstructing Heart Meter */
+.rc-heart-meter {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.5rem;
+  border-radius: 999px;
+  background: #fff7ed;
+  border: 2.5px solid #1a1423;
+  box-shadow: inset 0 2px 0 rgba(26, 20, 35, 0.12);
+}
+
+.rc-heart-svg {
+  width: 32px;
+  height: 30px;
+  overflow: visible;
+  transition: transform 0.3s cubic-bezier(0.22, 1.5, 0.36, 1);
+}
+
+.rc-heart-svg.is-pop {
+  transform: scale(1.32);
+}
+
+.rc-heart-svg.is-full {
+  filter: drop-shadow(0 0 8px rgba(244, 63, 94, 0.85));
+}
+
+.rc-shard {
+  fill: #e2d9e8;
+  stroke: #1a1423;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  transition: fill 0.35s ease, transform 0.35s ease;
+  transform-origin: center;
+}
+
+.rc-shard.is-collected {
+  fill: #ff3b6b;
+}
+
+.rc-heart-count {
+  font-size: 0.82rem;
+  font-weight: 900;
+  color: #1a1423;
+  font-variant-numeric: tabular-nums;
+}
+
+.rc-hud-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.28rem;
+}
+
+.rc-icon-btn {
+  min-width: 34px;
+  height: 32px;
+  padding: 0 0.48rem;
+  border-radius: 10px;
+  border: 2.5px solid #1a1423;
+  background: #fff8e7;
+  color: #1a1423;
+  font-size: 0.78rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 2px 0 #1a1423;
+}
+
+.rc-icon-btn:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+.rc-icon-btn.is-hint {
+  background: #a5f3fc;
+}
+
+.rc-icon-btn.is-muted {
+  background: #e5e7eb;
+  opacity: 0.75;
+}
+
+/* Comic Dialogue Bubble above stage */
+.rc-bubble-slot {
+  width: 100%;
+  max-width: 760px;
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.rc-bubble {
+  position: relative;
+  width: 100%;
+  padding: 0.5rem 0.82rem;
+  border-radius: 16px;
+  background: #fffdf5;
+  border: 3px solid #1a1423;
+  box-shadow: 0 4px 0 #1a1423;
+  color: #1a1423;
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.28;
+  display: flex;
+  align-items: center;
+  gap: 0.52rem;
+  box-sizing: border-box;
+  transition: transform 0.2s cubic-bezier(0.22, 1.4, 0.36, 1), background 0.25s ease;
+}
+
+.rc-bubble.is-pop {
+  animation: rcBubblePop 0.24s cubic-bezier(0.22, 1.5, 0.36, 1);
+}
+
+.rc-bubble.is-hint {
+  background: #e0f2fe;
+}
+
+.rc-bubble.is-gero {
+  background: #fce7f3;
+}
+
+.rc-speaker {
+  flex-shrink: 0;
+  padding: 0.16rem 0.48rem;
+  border-radius: 8px;
+  border: 2px solid #1a1423;
+  background: #ff6fa5;
+  color: #ffffff;
+  font-size: 0.66rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.rc-speaker.is-gero { background: #3b82f6; }
+.rc-speaker.is-hint { background: #f59e0b; color: #1a1423; }
+.rc-speaker.is-bird { background: #22c55e; }
+.rc-speaker.is-system { background: #a855f7; }
+
+.rc-bubble-text {
+  margin: 0;
+  flex: 1;
+}
+
+@keyframes rcBubblePop {
+  0% { transform: scale(0.95) translateY(3px); }
+  100% { transform: scale(1) translateY(0); }
+}
+
+/* Main Framed 2D Cartoon Stage (100% visible hotspots in both orientations) */
+.rc-stage-wrap {
+  width: 100%;
+  max-width: 760px;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.rc-world {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  aspect-ratio: 640 / 520;
+  border-radius: 16px;
+  border: 3.5px solid #1a1423;
+  box-shadow: 0 8px 0 rgba(12, 8, 20, 0.72), 0 14px 36px rgba(0, 0, 0, 0.48);
+  overflow: hidden;
+  background: #231932;
+}
+
+.rc-world.has-item {
+  cursor: crosshair;
+}
+
+.rc-scene-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.rc-hotspot {
+  cursor: pointer;
+  transition: filter 0.14s ease, transform 0.14s ease;
+}
+
+.rc-hotspot:hover {
+  filter: brightness(1.13) drop-shadow(0 0 6px rgba(255, 232, 128, 0.92));
+}
+
+.rc-hotspot:active {
+  filter: brightness(1.22);
+}
+
+.rc-world.has-item .rc-hotspot {
+  cursor: pointer;
+}
+
+/* Nahi cartoon sprite standing inside the room */
+.rc-nahi {
+  position: absolute;
+  left: 24%;
+  bottom: 8%;
+  height: 44%;
+  width: auto;
+  transform: translateX(-50%);
+  transform-origin: center bottom;
+  pointer-events: none;
+  z-index: 6;
+  transition: left 0.58s linear, bottom 0.45s linear;
+  filter: drop-shadow(0 6px 4px rgba(18, 12, 28, 0.42));
+}
+
+.rc-nahi.is-flip {
+  transform: translateX(-50%) scaleX(-1);
+}
+
+.rc-nahi.is-walking {
+  animation: rcStepBob 0.24s ease-in-out infinite alternate;
+}
+
+@keyframes rcStepBob {
+  0% { margin-bottom: 0px; }
+  100% { margin-bottom: 6px; }
+}
+
+/* Gero sprite inside the Cell */
+.rc-gero {
+  position: absolute;
+  left: 66%;
+  bottom: 11%;
+  height: 42%;
+  width: auto;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 4;
+  filter: drop-shadow(0 6px 4px rgba(18, 12, 28, 0.45));
+  transition: transform 0.45s cubic-bezier(0.22, 1.4, 0.36, 1), height 0.4s ease, bottom 0.4s ease;
+}
+
+.rc-gero.is-happy {
+  height: 50%;
+  bottom: 10%;
+  animation: rcHappyBounce 0.65s ease-in-out infinite alternate;
+}
+
+@keyframes rcHappyBounce {
+  0% { transform: translateX(-50%) translateY(0); }
+  100% { transform: translateX(-50%) translateY(-6px); }
+}
+
+/* Sad cloud + tears above Gero in cell */
+.rc-sad-fx {
+  position: absolute;
+  left: 66%;
+  bottom: 56%;
+  transform: translateX(-50%);
+  width: 24%;
+  pointer-events: none;
+  z-index: 5;
+  text-align: center;
+}
+
+.rc-cloud {
+  font-size: clamp(1.7rem, 7vw, 2.8rem);
+  filter: drop-shadow(0 3px 0 #1a1423);
+  animation: rcCloudFloat 2.2s ease-in-out infinite;
+}
+
+.rc-raindrops {
+  color: #60a5fa;
+  font-size: 0.9rem;
+  font-weight: 900;
+  line-height: 1;
+  animation: rcTearDrop 0.9s linear infinite;
+}
+
+@keyframes rcCloudFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes rcTearDrop {
+  0% { opacity: 0.95; transform: translateY(0); }
+  100% { opacity: 0.2; transform: translateY(14px); }
+}
+
+/* Iron cell bars that slide open upon heart delivery */
+.rc-bars {
+  position: absolute;
+  left: 44%;
+  right: 10%;
+  top: 6%;
+  bottom: 9%;
+  z-index: 5;
+  pointer-events: none;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 3%;
+  box-sizing: border-box;
+  border-top: 8px solid #1a1423;
+  border-bottom: 8px solid #1a1423;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+}
+
+.rc-bar {
+  width: 7px;
+  height: 100%;
+  background: linear-gradient(90deg, #4b5563 0%, #9ca3af 45%, #374151 100%);
+  border-left: 2px solid #1a1423;
+  border-right: 2px solid #1a1423;
+}
+
+.rc-bars.is-open {
+  transform: translateY(-102%);
+  opacity: 0.25;
+}
+
+/* Rising hearts effect around happy Gero */
+.rc-float-hearts {
+  position: absolute;
+  left: 52%;
+  bottom: 42%;
+  width: 30%;
+  height: 36%;
+  z-index: 7;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.rc-fh {
+  position: absolute;
+  font-size: 1.25rem;
+  animation: rcHeartRise 1.6s ease-out infinite;
+}
+
+@keyframes rcHeartRise {
+  0% { opacity: 0; transform: translateY(18px) scale(0.7); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-56px) scale(1.25); }
+}
+
+/* Hover / Action label pill at bottom of stage */
+.rc-action-tip {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  transform: translateX(-50%);
+  z-index: 8;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(26, 20, 35, 0.86);
+  border: 2px solid #fde047;
+  color: #fef08a;
+  font-size: 0.72rem;
+  font-weight: 800;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.16s ease;
+}
+
+.rc-action-tip.is-show {
+  opacity: 1;
+}
+
+/* Magic Door Banner when 5/5 heart completes */
+.rc-magic-banner {
+  position: absolute;
+  inset: 0;
+  z-index: 14;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: radial-gradient(circle, rgba(255, 224, 102, 0.9) 0%, rgba(255, 111, 165, 0.82) 55%, rgba(26, 20, 35, 0.6) 100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+  text-align: center;
+  padding: 1rem;
+}
+
+.rc-magic-banner.is-show {
+  opacity: 1;
+}
+
+.rc-magic-heart {
+  font-size: 4rem;
+  animation: rcMagicSpin 0.9s ease-in-out infinite alternate;
+  filter: drop-shadow(0 4px 0 #1a1423);
+}
+
+.rc-magic-text {
+  font-size: 1.05rem;
+  font-weight: 900;
+  color: #1a1423;
+  background: #fffdf5;
+  border: 3px solid #1a1423;
+  box-shadow: 0 4px 0 #1a1423;
+  border-radius: 14px;
+  padding: 0.4rem 0.8rem;
+}
+
+@keyframes rcMagicSpin {
+  0% { transform: scale(0.9) rotate(-6deg); }
+  100% { transform: scale(1.18) rotate(6deg); }
+}
+
+/* 4-Digit Chest Keypad Modal */
+.rc-modal {
+  position: absolute;
+  inset: 0;
+  z-index: 16;
+  background: rgba(18, 12, 28, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.8rem;
+}
+
+.rc-modal[hidden] { display: none; }
+
+.rc-keypad {
+  width: min(268px, 92%);
+  background: linear-gradient(180deg, #94a3b8 0%, #64748b 100%);
+  border: 3.5px solid #1a1423;
+  border-radius: 18px;
+  box-shadow: 0 6px 0 #1a1423;
+  padding: 0.72rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.rc-keypad-title {
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 900;
+  color: #fffdf5;
+  text-shadow: 0 2px 0 #1a1423;
+}
+
+.rc-keypad-display {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.35rem;
+  background: #1a1423;
+  padding: 0.4rem;
+  border-radius: 10px;
+}
+
+.rc-digit {
+  height: 36px;
+  border-radius: 6px;
+  background: #0f172a;
+  border: 2px solid #475569;
+  color: #fde047;
+  font-family: 'Courier New', monospace;
+  font-size: 1.3rem;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+}
+
+.rc-keypad-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.3rem;
+}
+
+.rc-kbtn {
+  height: 36px;
+  border-radius: 10px;
+  border: 2.5px solid #1a1423;
+  background: #fff8e7;
+  color: #1a1423;
+  font-size: 0.95rem;
+  font-weight: 900;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 2px 0 #1a1423;
+}
+
+.rc-kbtn:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+.rc-kbtn.is-ok { background: #4ade80; }
+.rc-kbtn.is-del { background: #fca5a5; }
+.rc-kbtn.is-close { background: #e2e8f0; grid-column: span 3; height: 32px; font-size: 0.8rem; }
+
+/* Bottom Inventory Bar (Inka Games Satchel!) */
+.rc-inv {
+  width: 100%;
+  max-width: 760px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.38rem;
+  padding: 0.42rem 0.52rem;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #9a6035 0%, #6f4120 100%);
+  border: 3px solid #1a1423;
+  box-shadow: 0 4px 0 #1a1423;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+.rc-slot {
+  flex: 1 1 0;
+  max-width: 120px;
+  height: 54px;
+  border-radius: 12px;
+  border: 2.5px solid #1a1423;
+  background: rgba(255, 248, 231, 0.24);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1rem;
+  padding: 0.12rem;
+  cursor: pointer;
+  color: #fff8e7;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.35);
+  transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.15s ease;
+  box-sizing: border-box;
+}
+
+.rc-slot.is-filled {
+  background: linear-gradient(180deg, #fffdf5 0%, #f7e4bc 100%);
+  color: #1a1423;
+  box-shadow: 0 2px 0 #1a1423;
+}
+
+.rc-slot.is-selected {
+  background: linear-gradient(180deg, #fef08a 0%, #facc15 100%);
+  border-color: #ffffff;
+  box-shadow: 0 0 0 3px #1a1423, 0 0 18px rgba(253, 224, 71, 0.9);
+  transform: translateY(-3px) scale(1.04);
+}
+
+.rc-slot-icon {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.rc-slot-name {
+  font-size: 0.62rem;
+  font-weight: 800;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+/* Classic Flash Victory Overlay */
+.rc-victory {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  background: radial-gradient(circle at 50% 40%, #ff85b3 0%, #7c3aed 65%, #1e1238 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.85rem;
+  text-align: center;
+}
+
+.rc-victory[hidden] { display: none; }
+
+.rc-confetti {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.rc-vic-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  max-width: 96%;
+}
+
+.rc-vic-banner {
+  margin: 0;
+  padding: 0.48rem 0.9rem;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #fef08a 0%, #f59e0b 100%);
+  border: 3.5px solid #1a1423;
+  box-shadow: 0 5px 0 #1a1423;
+  color: #1a1423;
+  font-size: clamp(0.95rem, 4.3vw, 1.38rem);
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  line-height: 1.18;
+  text-wrap: balance;
+}
+
+.rc-vic-pair {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0.45rem;
+  height: 156px;
+}
+
+.rc-vic-pair img {
+  height: 100%;
+  width: auto;
+  filter: drop-shadow(0 5px 0 rgba(26, 20, 35, 0.45));
+  animation: rcHappyBounce 0.72s ease-in-out infinite alternate;
+}
+
+.rc-vic-pair img:last-child {
+  animation-delay: 0.18s;
+}
+
+.rc-vic-btns {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.rc-vic-btn {
+  min-height: 40px;
+  padding: 0.48rem 1rem;
+  border-radius: 999px;
+  border: 3px solid #1a1423;
+  box-shadow: 0 4px 0 #1a1423;
+  font-size: 0.85rem;
+  font-weight: 900;
+  cursor: pointer;
+  touch-action: manipulation;
+  background: #fffdf5;
+  color: #1a1423;
+}
+
+.rc-vic-btn.is-primary {
+  background: linear-gradient(180deg, #4ade80 0%, #22c55e 100%);
+  color: #0b2916;
+}
+
+.rc-vic-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #1a1423;
+}
+
+@keyframes rcPulseGold {
+  0%, 100% { box-shadow: 0 2px 0 #1a1423, 0 0 0 0 rgba(253, 224, 71, 0.6); }
+  50% { box-shadow: 0 2px 0 #1a1423, 0 0 12px 2px rgba(253, 224, 71, 0.95); }
+}
+
+.rc-root [hidden] {
+  display: none !important;
+}
+
+/* Landscape Mobile Compact Mode (844×390) */
+@media (orientation: landscape) and (max-height: 520px) {
+  .rc-root {
+    padding: max(2.45rem, calc(env(safe-area-inset-top) + 2.15rem)) 0.6rem max(0.38rem, env(safe-area-inset-bottom));
+    gap: 0.28rem;
+    justify-content: space-between;
+  }
+  .rc-hud {
+    padding: 0.2rem 0.45rem;
+    max-width: 100%;
+  }
+  .rc-room-btn, .rc-icon-btn {
+    height: 26px;
+    min-width: 28px;
+    font-size: 0.72rem;
+  }
+  .rc-bubble-slot {
+    min-height: 34px;
+    max-width: 100%;
+  }
+  .rc-bubble {
+    padding: 0.26rem 0.65rem;
+    font-size: 0.76rem;
+  }
+  .rc-stage-wrap {
+    max-width: 100%;
+  }
+  /* Hug the SVG artwork tightly in landscape so Nahi never lands in sidebars */
+  .rc-world {
+    width: auto;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    aspect-ratio: 640 / 520;
+  }
+  /* Keep all 4 inventory slots clear of fixed bottom-right #music-widget */
+  .rc-inv {
+    max-width: calc(100% - 256px);
+    align-self: flex-start;
+    padding: 0.24rem 0.42rem;
+    gap: 0.3rem;
+  }
+  .rc-slot {
+    height: 38px;
+    flex-direction: row;
+    gap: 0.28rem;
+    max-width: none;
+  }
+  .rc-slot-icon {
+    font-size: 1.05rem;
+    width: 20px;
+    height: 20px;
+  }
+  .rc-vic-pair {
+    height: 112px;
+  }
+}
