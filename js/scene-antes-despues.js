@@ -439,7 +439,7 @@
 
     nextBtn.addEventListener('click', () => {
       if (window.SFX) window.SFX.playTap();
-      ctx.unlockAndGo(22);
+      ctx.unlockAndGo(23);
     });
 
     return {
@@ -464,5 +464,5 @@
   }
 
   window.SCENES = window.SCENES || {};
-  window.SCENES[21] = createAntesDespuesScene;
+  window.SCENES[22] = createAntesDespuesScene;
 })();
