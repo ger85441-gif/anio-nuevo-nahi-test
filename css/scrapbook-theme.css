@@ -1,0 +1,914 @@
+/* =====================================================================
+   Vintage Cottagecore / Struwberli Interactive Scrapbook Theme
+   Loaded LAST so it coats the whole site in burgundy damask,
+   red-and-ivory Vichy gingham, scalloped cream lace, Polaroids,
+   botanical accents, and Great Vibes + Caveat + Playfair Display.
+===================================================================== */
+
+:root {
+  --sb-burgundy: #630E14;
+  --sb-wine: #7A171D;
+  --sb-deep: #4A090E;
+  --sb-crimson: #8B1A24;
+  --sb-cream: #FFF9EE;
+  --sb-ivory: #FDF8F0;
+  --sb-parchment: #F6EBDA;
+  --sb-lace: #EADBC8;
+  --sb-rose: #E8A7A1;
+  --sb-rose-old: #D27D7D;
+  --sb-gold: #D4AF6E;
+  --sb-ink: #4A1116;
+  --sb-ink-soft: #6B2A30;
+
+  --font-script: 'Great Vibes', 'Playfair Display', cursive;
+  --font-note: 'Caveat', 'Gochi Hand', cursive;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Playfair Display', Georgia, serif;
+  --font-hand: 'Gochi Hand', 'Caveat', cursive;
+
+  --bg-1: #630E14;
+  --bg-2: #7A171D;
+  --bg-3: #4A090E;
+  --gold: #E4C07A;
+  --gold-bright: #FFF3D6;
+  --rose: #D27D7D;
+  --rose-deep: #8B1A24;
+  --cream: #FFF9EE;
+  --text: #FFF9EE;
+  --text-muted: rgba(255, 249, 238, 0.84);
+
+  --sb-damask-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='%234A090E' fill-opacity='0.48'%3E%3Cpath d='M48 8c8 12 20 18 20 30 0 9-7 14-14 14 7 4 14 10 14 20 0 8-8 14-20 16-12-2-20-8-20-16 0-10 7-16 14-20-7 0-14-5-14-14 0-12 12-18 20-30z'/%3E%3Cpath d='M48 22c-5 7-10 11-10 17 0 4 4 7 10 9 6-2 10-5 10-9 0-6-5-10-10-17z' fill='%237A171D' fill-opacity='0.5'/%3E%3Ccircle cx='0' cy='48' r='10'/%3E%3Ccircle cx='96' cy='48' r='10'/%3E%3Ccircle cx='48' cy='0' r='5'/%3E%3Ccircle cx='48' cy='96' r='5'/%3E%3C/g%3E%3C/svg%3E");
+  --sb-gingham:
+    repeating-linear-gradient(0deg, rgba(145, 28, 36, 0.36) 0 10px, transparent 10px 20px),
+    repeating-linear-gradient(90deg, rgba(145, 28, 36, 0.36) 0 10px, transparent 10px 20px),
+    #FFF9EE;
+  --sb-gingham-sm:
+    repeating-linear-gradient(0deg, rgba(139, 26, 36, 0.44) 0 5px, transparent 5px 10px),
+    repeating-linear-gradient(90deg, rgba(139, 26, 36, 0.44) 0 5px, transparent 5px 10px),
+    #FFF9EE;
+  --sb-scallop-cream:
+    radial-gradient(circle at 8px 0px, transparent 4px, #FFF9EE 4.5px, #FFF9EE 8px, transparent 8.5px);
+}
+
+/* =====================================================================
+   Global Burgundy Damask Background + Vichy Gingham Outer Frame
+===================================================================== */
+html,
+body {
+  background-color: var(--sb-burgundy);
+  background-image:
+    radial-gradient(circle at 50% 40%, rgba(154, 34, 42, 0.34) 0%, rgba(58, 7, 11, 0.65) 100%),
+    var(--sb-damask-svg);
+  background-size: 100% 100%, 96px 96px;
+  color: var(--sb-cream);
+  font-family: var(--font-display);
+}
+
+/* Subtle Vichy gingham border framing the whole scrapbook */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  border: 10px solid transparent;
+  background: var(--sb-gingham) border-box;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) padding-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.92;
+}
+
+@media (min-width: 768px) {
+  body::before {
+    border-width: 18px;
+  }
+}
+
+body.is-immersive-scene::before {
+  opacity: 0;
+}
+
+/* Keep test toolbar crisp and harmonious */
+.test-toolbar {
+  background: rgba(74, 9, 14, 0.94);
+  border-color: rgba(234, 219, 200, 0.55);
+}
+
+.test-btn.is-current {
+  background: linear-gradient(135deg, #D27D7D 0%, #8B1A24 100%);
+  color: #FFF9EE;
+}
+
+/* =====================================================================
+   Scrapbook Header & Navigation (Crema + Gingham Ribbon + Scalloped Lace)
+===================================================================== */
+.sb-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 820;
+  background: var(--sb-cream);
+  color: var(--sb-burgundy);
+  border-top: 7px solid transparent;
+  border-image: var(--sb-gingham-sm) 1;
+  box-shadow: 0 5px 18px rgba(48, 5, 9, 0.28);
+  transition: transform 0.35s ease, opacity 0.35s ease;
+}
+
+body.has-test-toolbar .sb-header {
+  top: max(46px, calc(env(safe-area-inset-top) + 40px));
+}
+
+body.is-immersive-scene .sb-header {
+  transform: translateY(-140%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sb-header-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0.28rem 0.75rem 0.3rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.sb-brand {
+  border: 0;
+  background: transparent;
+  padding: 0.1rem 0.2rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.sb-brand-script {
+  font-family: var(--font-script);
+  font-size: clamp(1.32rem, 5vw, 1.72rem);
+  color: var(--sb-burgundy);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.sb-brand-berry {
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.sb-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.18rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  min-width: 0;
+}
+
+.sb-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.sb-nav-link {
+  border: 0;
+  background: transparent;
+  color: var(--sb-ink);
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 0.24rem 0.48rem;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.sb-nav-link:hover,
+.sb-nav-link.is-active {
+  background: var(--sb-burgundy);
+  color: var(--sb-cream);
+}
+
+.sb-nav-link.is-locked-pulse {
+  animation: sbShake 0.36s ease;
+}
+
+@keyframes sbShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  75% { transform: translateX(3px); }
+}
+
+.sb-header-lace {
+  height: 8px;
+  width: 100%;
+  background:
+    radial-gradient(circle at 8px 0px, #FFF9EE 6px, rgba(168, 128, 96, 0.28) 6.5px, transparent 7.2px);
+  background-size: 16px 8px;
+  background-repeat: repeat-x;
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+  pointer-events: none;
+}
+
+/* Give scrapbook scenes clean room below the delicate header */
+body:not(.is-immersive-scene) .scene {
+  padding-top: max(4.3rem, calc(env(safe-area-inset-top) + 3.9rem));
+  padding-bottom: max(5.2rem, calc(env(safe-area-inset-bottom) + 4.8rem));
+}
+
+body.has-test-toolbar:not(.is-immersive-scene) .scene {
+  padding-top: max(7rem, calc(env(safe-area-inset-top) + 6.5rem));
+}
+
+/* =====================================================================
+   Shared Scrapbook Buttons, Badges & Stamps
+===================================================================== */
+.eyebrow {
+  background: var(--sb-cream);
+  color: var(--sb-burgundy);
+  border: 1.5px dashed var(--sb-rose-old);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  box-shadow: 0 3px 10px rgba(48, 5, 9, 0.2);
+}
+
+.primary-btn {
+  background: linear-gradient(135deg, var(--sb-crimson) 0%, var(--sb-burgundy) 100%);
+  color: var(--sb-cream);
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  border: 2px solid var(--sb-cream);
+  box-shadow:
+    0 0 0 2px var(--sb-burgundy),
+    0 10px 24px rgba(58, 7, 11, 0.44);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.primary-btn:hover,
+.primary-btn:focus-visible {
+  filter: brightness(1.08);
+  transform: translateY(-2px) scale(1.02);
+  box-shadow:
+    0 0 0 2px var(--sb-gold),
+    0 14px 30px rgba(58, 7, 11, 0.56);
+}
+
+.ghost-btn {
+  background: rgba(255, 249, 238, 0.92);
+  color: var(--sb-burgundy);
+  border: 1.5px solid var(--sb-rose-old);
+  font-family: var(--font-display);
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(48, 5, 9, 0.16);
+}
+
+.ghost-btn:hover {
+  background: #FFFFFF;
+}
+
+.scene-heading {
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: clamp(2.15rem, 8.2vw, 3rem);
+  color: var(--sb-cream);
+  text-shadow: 0 2px 12px rgba(48, 5, 9, 0.55);
+  line-height: 1.08;
+}
+
+.scene-sub {
+  font-family: var(--font-note);
+  font-size: 1.12rem;
+  color: var(--sb-parchment);
+}
+
+/* Postage stamp with heart */
+.sb-stamp {
+  position: absolute;
+  width: 44px;
+  height: 52px;
+  border-radius: 4px;
+  background: var(--sb-cream);
+  border: 2px dotted var(--sb-rose-old);
+  box-shadow: 0 3px 10px rgba(58, 7, 11, 0.22);
+  color: var(--sb-crimson);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  line-height: 1;
+  transform: rotate(9deg);
+  pointer-events: none;
+}
+
+.sb-stamp small {
+  font-family: var(--font-display);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--sb-ink-soft);
+  margin-top: 2px;
+}
+
+/* =====================================================================
+   SCENE 1: Hero / Countdown (Scalloped Cream Lace Card on Burgundy Damask)
+===================================================================== */
+.sb-hero-wrap {
+  width: min(100%, 540px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+
+.sb-hero-card {
+  position: relative;
+  width: 100%;
+  padding: 2.3rem 1.4rem 1.9rem;
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(232, 167, 161, 0.16) 0%, transparent 60%),
+    linear-gradient(180deg, #FFFBF3 0%, #FDF4E4 100%);
+  color: var(--sb-ink);
+  border: 2px solid var(--sb-lace);
+  outline: 6px dotted var(--sb-cream);
+  outline-offset: 2px;
+  box-shadow:
+    0 22px 54px rgba(32, 4, 7, 0.52),
+    inset 0 0 0 8px rgba(234, 219, 200, 0.34);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.8rem;
+}
+
+.sb-rose {
+  position: absolute;
+  font-size: 1.55rem;
+  filter: drop-shadow(0 3px 6px rgba(74, 9, 14, 0.25));
+  pointer-events: none;
+}
+
+.sb-rose-tl { top: -14px; left: -12px; transform: rotate(-18deg); }
+.sb-rose-tr { top: -12px; right: -10px; transform: rotate(18deg); }
+.sb-rose-bl { bottom: -14px; left: -10px; transform: rotate(14deg); }
+.sb-rose-br { bottom: -14px; right: -12px; transform: rotate(-14deg); }
+
+.sb-hero-card .sb-stamp {
+  top: 14px;
+  right: 16px;
+}
+
+.sb-hero-eyebrow {
+  font-family: var(--font-note);
+  font-size: 1.38rem;
+  font-weight: 700;
+  color: var(--sb-crimson);
+  line-height: 1;
+}
+
+.sb-script-title {
+  margin: 0;
+  font-family: var(--font-script) !important;
+  font-weight: 400 !important;
+  font-size: clamp(2.15rem, 8.8vw, 3.25rem) !important;
+  line-height: 1.12 !important;
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  color: var(--sb-burgundy) !important;
+  text-shadow: 0 2px 0 rgba(232, 167, 161, 0.38);
+}
+
+.sb-hero-sub {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  color: var(--sb-ink-soft);
+  max-width: 340px;
+}
+
+.sb-hero-card .countdown-grid {
+  gap: 0.48rem;
+  margin-top: 0.15rem;
+}
+
+.sb-hero-card .cd-box {
+  background: linear-gradient(180deg, #7A171D 0%, #630E14 100%);
+  border: 2px solid var(--sb-gold);
+  border-radius: 14px;
+  padding: 0.72rem 0.2rem;
+  box-shadow: 0 8px 18px rgba(74, 9, 14, 0.26);
+}
+
+.sb-hero-card .cd-num {
+  font-family: var(--font-display);
+  color: var(--sb-cream);
+  text-shadow: none;
+  font-size: clamp(1.55rem, 6.4vw, 2.2rem);
+}
+
+.sb-hero-card .cd-label {
+  color: #F4D5C6;
+  font-family: var(--font-display);
+  font-size: 0.62rem;
+}
+
+.sb-hero-card .countdown-meta {
+  color: var(--sb-ink-soft);
+  font-family: var(--font-note);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.sb-open-btn {
+  margin-top: 0.2rem;
+  padding: 0.78rem 1.7rem;
+  min-height: 44px;
+  font-size: 0.92rem;
+}
+
+.sb-open-btn.is-shake {
+  animation: sbShake 0.36s ease;
+}
+
+/* =====================================================================
+   SCENE 3: Open Burgundy Velvet Envelope & Lace Letter
+===================================================================== */
+.letter-stage {
+  width: min(100%, 440px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.sb-envelope {
+  position: relative;
+  width: 100%;
+  padding: 1.2rem 0.85rem 1.4rem;
+  border-radius: 20px;
+  background: linear-gradient(160deg, var(--sb-wine) 0%, var(--sb-deep) 100%);
+  border: 2px solid rgba(255, 249, 238, 0.55);
+  box-shadow: 0 22px 50px rgba(24, 3, 5, 0.56);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sb-env-back {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 22px;
+  border-radius: 18px 18px 0 0;
+  background: var(--sb-gingham-sm);
+  border-bottom: 2px dashed rgba(255, 249, 238, 0.75);
+}
+
+.sb-env-bow {
+  position: absolute;
+  top: -12px;
+  left: 16px;
+  font-size: 1.8rem;
+  filter: drop-shadow(0 3px 6px rgba(32, 4, 7, 0.45));
+  z-index: 4;
+}
+
+.sb-env-stamp {
+  top: 10px;
+  right: 14px;
+  z-index: 4;
+}
+
+.sb-envelope .floating-paper {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  margin-top: 0.65rem;
+  padding: 1.55rem 1.25rem 1.35rem;
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(232, 167, 161, 0.14) 0%, transparent 55%),
+    #FFF9EE;
+  color: var(--sb-ink);
+  border: 2px solid var(--sb-lace);
+  outline: 4px dotted var(--sb-cream);
+  outline-offset: 2px;
+  box-shadow: 0 12px 26px rgba(32, 4, 7, 0.34);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, max-height 0.45s ease;
+}
+
+.sb-envelope:not(.is-open) .floating-paper {
+  transform: scale(0.86) translateY(18px);
+  opacity: 0.18;
+  max-height: 110px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sb-letter-head {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-script);
+  font-size: 2rem;
+  font-weight: 400;
+  color: var(--sb-burgundy);
+  line-height: 1;
+}
+
+.sb-envelope .paper-tape {
+  background: var(--sb-gingham-sm);
+  border: 1px solid rgba(139, 26, 36, 0.28);
+  opacity: 0.92;
+}
+
+.sb-envelope .pencil-text {
+  color: var(--sb-ink);
+}
+
+.sb-letter-sign {
+  display: block;
+  margin-top: 0.75rem;
+  text-align: right;
+  font-family: var(--font-note);
+  font-size: 1.28rem;
+  font-weight: 700;
+  color: var(--sb-crimson);
+}
+
+.sb-letter-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+/* =====================================================================
+   SCENE 4: Las 12 Uvas (Vintage Botanical Burgundy & Cream)
+===================================================================== */
+.grape-reveal-card {
+  background: var(--sb-cream);
+  color: var(--sb-ink);
+  border: 2px solid var(--sb-lace);
+  outline: 4px dotted rgba(255, 249, 238, 0.75);
+  outline-offset: 2px;
+  box-shadow: 0 12px 30px rgba(32, 4, 7, 0.36);
+}
+
+.grape-reveal-num {
+  background: linear-gradient(135deg, var(--sb-crimson), var(--sb-burgundy));
+  color: var(--sb-cream);
+}
+
+.grape-reveal-text {
+  font-family: var(--font-note);
+  font-size: 1.38rem;
+  font-weight: 700;
+  color: var(--sb-burgundy);
+}
+
+.grapes-tagline {
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--sb-parchment);
+}
+
+/* =====================================================================
+   SCENE 5: Scrapbook Polaroid Top 11 Ranking (Gingham Washi Tape!)
+===================================================================== */
+.rank-item {
+  position: relative;
+  background: var(--sb-cream) !important;
+  color: var(--sb-ink) !important;
+  border: 2px solid var(--sb-lace) !important;
+  border-radius: 14px !important;
+  padding: 0.65rem 0.62rem 0.72rem !important;
+  box-shadow: 0 10px 24px rgba(32, 4, 7, 0.38) !important;
+  transition: transform 0.22s ease, box-shadow 0.22s ease !important;
+}
+
+.rank-item:nth-child(odd) {
+  transform: rotate(-0.85deg);
+}
+
+.rank-item:nth-child(even) {
+  transform: rotate(0.85deg);
+}
+
+.rank-item:hover {
+  transform: rotate(0deg) translateY(-2px);
+  box-shadow: 0 14px 30px rgba(32, 4, 7, 0.48) !important;
+}
+
+.rank-item.tier-1 {
+  background: linear-gradient(180deg, #FFFBF0 0%, #FCEAD9 100%) !important;
+  border-color: var(--sb-gold) !important;
+  outline: 3px dotted var(--sb-cream);
+  outline-offset: 2px;
+}
+
+/* Gingham washi tape strip on top of every Polaroid */
+.rank-washi {
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  width: 52px;
+  height: 14px;
+  transform: translateX(-50%) rotate(-2.5deg);
+  background: var(--sb-gingham-sm);
+  border: 1px solid rgba(139, 26, 36, 0.26);
+  border-radius: 2px;
+  box-shadow: 0 2px 5px rgba(58, 7, 11, 0.18);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.rank-item:nth-child(even) .rank-washi {
+  transform: translateX(-50%) rotate(3deg);
+}
+
+.rank-thumb-btn {
+  border: 4px solid #FFFFFF !important;
+  border-radius: 6px !important;
+  box-shadow: 0 4px 10px rgba(58, 7, 11, 0.26) !important;
+  background: #FFFFFF;
+}
+
+.rank-title {
+  font-family: var(--font-note) !important;
+  font-size: 1.32rem !important;
+  font-weight: 700 !important;
+  color: var(--sb-burgundy) !important;
+  line-height: 1.05 !important;
+}
+
+.rank-mini-hint {
+  color: var(--sb-ink-soft) !important;
+  font-family: var(--font-display) !important;
+  font-style: italic !important;
+}
+
+.rank-badge {
+  background: var(--sb-burgundy) !important;
+  color: var(--sb-cream) !important;
+  border: 1.5px solid var(--sb-gold) !important;
+  font-family: var(--font-display) !important;
+}
+
+.rank-item.tier-1 .rank-badge {
+  background: linear-gradient(135deg, #D4AF6E 0%, #8B1A24 100%) !important;
+  color: #FFF9EE !important;
+}
+
+.rank-handle span {
+  background: var(--sb-burgundy) !important;
+  opacity: 0.72;
+}
+
+.spotlight-card {
+  background: var(--sb-cream) !important;
+  color: var(--sb-ink) !important;
+  border: 2px solid var(--sb-lace) !important;
+  outline: 6px dotted var(--sb-cream);
+  outline-offset: 2px;
+  border-radius: 18px !important;
+}
+
+.spotlight-title {
+  font-family: var(--font-script) !important;
+  font-size: 2.3rem !important;
+  font-weight: 400 !important;
+  color: var(--sb-burgundy) !important;
+}
+
+/* =====================================================================
+   SCENE 24: Vintage Scrapbook Finale Card
+===================================================================== */
+.finale-card {
+  background: linear-gradient(180deg, #FFFBF3 0%, #FCEAD9 100%) !important;
+  color: var(--sb-ink) !important;
+  border: 2px solid var(--sb-lace) !important;
+  outline: 6px dotted var(--sb-cream);
+  outline-offset: 2px;
+  border-radius: 24px !important;
+  box-shadow: 0 26px 68px rgba(32, 4, 7, 0.56) !important;
+}
+
+.finale-text {
+  font-family: var(--font-script) !important;
+  font-weight: 400 !important;
+  font-size: clamp(2.15rem, 8.2vw, 3.1rem) !important;
+  line-height: 1.18 !important;
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  color: var(--sb-burgundy) !important;
+}
+
+/* =====================================================================
+   Vintage Vinyl Turntable Music Widget (#music-widget)
+===================================================================== */
+.music-pill {
+  background: linear-gradient(180deg, #FFFBF2 0%, #F5E7D2 100%) !important;
+  color: var(--sb-burgundy) !important;
+  border: 2px solid var(--sb-burgundy) !important;
+  box-shadow:
+    0 0 0 2px rgba(255, 249, 238, 0.85),
+    0 10px 24px rgba(38, 4, 8, 0.45) !important;
+}
+
+.music-disc {
+  background:
+    repeating-radial-gradient(circle, #1f1a1a 0 2px, #2f2626 2px 4px) !important;
+  border: 1.5px solid var(--sb-gold);
+  box-shadow: inset 0 0 4px rgba(0, 0, 0, 0.7);
+  position: relative;
+}
+
+.sb-mini-vinyl-hole {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--sb-crimson);
+  color: var(--sb-cream);
+  font-size: 7px;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+}
+
+.music-widget.is-playing .music-disc {
+  animation: discSpin 4.5s linear infinite;
+}
+
+.music-title {
+  color: var(--sb-burgundy) !important;
+  font-family: var(--font-display) !important;
+  font-weight: 700 !important;
+}
+
+.music-status {
+  color: var(--sb-ink-soft) !important;
+  font-family: var(--font-display) !important;
+}
+
+.music-eq span {
+  background: var(--sb-crimson) !important;
+}
+
+.spotify-toggle-btn {
+  background: var(--sb-burgundy) !important;
+  color: var(--sb-cream) !important;
+}
+
+/* Expandable Vintage Turntable Drawer */
+.spotify-drawer {
+  width: min(304px, calc(100vw - 24px)) !important;
+  height: auto !important;
+  border-radius: 18px !important;
+  background: linear-gradient(180deg, #7A171D 0%, #520B10 100%) !important;
+  border: 2px solid var(--sb-cream) !important;
+  box-shadow: 0 0 0 2px var(--sb-burgundy), 0 18px 42px rgba(24, 3, 5, 0.62) !important;
+  padding: 0.65rem;
+}
+
+.sb-turntable {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.55rem;
+  margin-bottom: 0.5rem;
+  border-radius: 12px;
+  background: var(--sb-cream);
+  border: 1.5px dashed var(--sb-rose-old);
+}
+
+.sb-platter {
+  position: relative;
+  width: 68px;
+  height: 68px;
+  border-radius: 10px;
+  background: #EFE2CC;
+  border: 2px solid var(--sb-gold);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.sb-vinyl {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, #1d1818 0 2px, #312727 2px 5px);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+}
+
+.music-widget.is-playing .sb-vinyl {
+  animation: discSpin 4s linear infinite;
+}
+
+.sb-vinyl-label {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--sb-crimson);
+  color: var(--sb-cream);
+  font-size: 11px;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--sb-gold);
+}
+
+.sb-tonearm {
+  position: absolute;
+  top: 7px;
+  right: 8px;
+  width: 3px;
+  height: 36px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #B58C52 0%, #6E522B 100%);
+  transform-origin: top center;
+  transform: rotate(24deg);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.sb-tt-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+  color: var(--sb-ink);
+}
+
+.sb-tt-kicker {
+  font-family: var(--font-display);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sb-crimson);
+}
+
+.sb-tt-title {
+  font-family: var(--font-script);
+  font-size: 1.55rem;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--sb-burgundy);
+}
+
+.sb-tt-sub {
+  font-family: var(--font-note);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--sb-ink-soft);
+}
+
+.sb-heart-waves {
+  display: flex;
+  gap: 4px;
+  color: var(--sb-crimson);
+  font-size: 0.72rem;
+  line-height: 1;
+  margin-top: 2px;
+}
+
+.spotify-drawer iframe {
+  border-radius: 10px;
+}
+
+@media (max-width: 480px) {
+  .sb-header-inner {
+    padding: 0.22rem 0.45rem 0.26rem;
+    gap: 0.3rem;
+  }
+  .sb-nav-link {
+    font-size: 0.68rem;
+    padding: 0.2rem 0.36rem;
+  }
+  .sb-hero-card {
+    padding: 1.85rem 1rem 1.55rem;
+  }
+}
