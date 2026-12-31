@@ -3,20 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0d0817" />
+  <meta name="theme-color" content="#630E14" />
   <title>Año Nuevo 2027 — Para Nahi</title>
-  <meta name="description" content="Una sorpresa interactiva de Año Nuevo para Nahi, hecha por Gero." />
+  <meta name="description" content="Un scrapbook interactivo de Año Nuevo para Nahi, hecho con amor por Gero." />
   <link rel="icon" type="image/png" href="images/favicon-n.png" />
   <link rel="apple-touch-icon" href="images/favicon-n.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Gochi+Hand&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fredoka:wght@500;600;700&family=Gochi+Hand&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
   <link rel="stylesheet" href="css/rescate.css" />
   <link rel="stylesheet" href="css/cirugia.css" />
   <link rel="stylesheet" href="css/cuando-no-estas.css" />
   <link rel="stylesheet" href="css/antes-despues.css" />
   <link rel="stylesheet" href="css/elegir-de-nuevo.css" />
+  <link rel="stylesheet" href="css/scrapbook-theme.css" />
 </head>
 <body>
   <!-- Ambient midnight starfield -->
@@ -27,6 +28,25 @@
 
   <!-- Test mode toolbar (rendered only when TEST_MODE === true in js/config.js) -->
   <div id="test-toolbar" class="test-toolbar" hidden></div>
+
+  <!-- Vintage Cottagecore Scrapbook Header (hidden on full-bleed games/3D scenes) -->
+  <header id="scrapbook-header" class="sb-header" aria-label="Navegación">
+    <div class="sb-header-inner">
+      <button type="button" class="sb-brand" data-nav-scene="1" aria-label="Inicio">
+        <span class="sb-brand-script">Nahi &amp; Gero</span>
+        <span class="sb-brand-berry" aria-hidden="true">🍓</span>
+      </button>
+      <nav class="sb-nav" aria-label="Secciones">
+        <button type="button" class="sb-nav-link" data-nav-scene="1">Inicio</button>
+        <button type="button" class="sb-nav-link" data-nav-scene="3">Carta</button>
+        <button type="button" class="sb-nav-link" data-nav-scene="4">Uvas</button>
+        <button type="button" class="sb-nav-link" data-nav-scene="5">Fotos</button>
+        <button type="button" class="sb-nav-link" data-nav-music="1">Música</button>
+        <button type="button" class="sb-nav-link" data-nav-scene="24">Final</button>
+      </nav>
+    </div>
+    <div class="sb-header-lace" aria-hidden="true"></div>
+  </header>
 
   <!-- Main sequential stage -->
   <main id="app" class="app-stage">
@@ -56,9 +76,21 @@
     <section id="scene-24" class="scene scene-finale" data-scene="24" hidden aria-label="Final"></section>
   </main>
 
-  <!-- Continuous background music: The Neighbourhood - Sweater Weather (no pause button) -->
+  <!-- Continuous background music: Vintage Vinyl Turntable (Sweater Weather) -->
   <aside id="music-widget" class="music-widget" aria-label="Música de fondo">
     <div id="spotify-drawer" class="spotify-drawer" hidden>
+      <div class="sb-turntable" aria-hidden="true">
+        <div class="sb-platter">
+          <div class="sb-vinyl"><span class="sb-vinyl-label">♥</span></div>
+          <span class="sb-tonearm"></span>
+        </div>
+        <div class="sb-tt-meta">
+          <span class="sb-tt-kicker">♫ Tocadiscos</span>
+          <strong class="sb-tt-title">Nuestra Canción</strong>
+          <span class="sb-tt-sub">Sweater Weather</span>
+          <div class="sb-heart-waves"><span>♥</span><span>♥</span><span>♥</span><span>♥</span><span>♥</span></div>
+        </div>
+      </div>
       <iframe
         title="Sweater Weather - The Neighbourhood en Spotify"
         width="100%"
@@ -71,18 +103,16 @@
 
     <div class="music-pill">
       <div class="music-disc" aria-hidden="true">
-        <svg viewBox="0 0 24 24">
-          <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" />
-        </svg>
+        <span class="sb-mini-vinyl-hole">♥</span>
       </div>
       <div class="music-info">
         <div class="music-title-row">
-          <span class="music-title">Sweater Weather</span>
+          <span class="music-title">♫ Sonando ahora</span>
           <span class="music-eq" aria-hidden="true"><span></span><span></span><span></span></span>
         </div>
         <span id="music-status" class="music-status">The Neighbourhood • Tocá para sonido</span>
       </div>
-      <button id="spotify-toggle-btn" class="spotify-toggle-btn" type="button" aria-expanded="false" aria-controls="spotify-drawer" title="Respaldo Spotify" aria-label="Abrir reproductor de Spotify">
+      <button id="spotify-toggle-btn" class="spotify-toggle-btn" type="button" aria-expanded="false" aria-controls="spotify-drawer" title="Abrir tocadiscos / Spotify" aria-label="Abrir tocadiscos y reproductor de Spotify">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M12 2a10 10 0 1 0 10 10A10.01 10.01 0 0 0 12 2zm4.59 14.42a.75.75 0 0 1-1.03.25c-2.82-1.72-6.37-2.11-10.55-1.16a.75.75 0 1 1-.33-1.46c4.57-1.04 8.5-.6 11.66 1.33a.75.75 0 0 1 .25 1.04zm1.47-3.27a.94.94 0 0 1-1.29.31c-3.23-1.99-8.15-2.56-11.97-1.4a.94.94 0 0 1-.54-1.8c4.36-1.32 9.79-.68 13.49 1.6a.94.94 0 0 1 .31 1.29zm.13-3.41c-3.87-2.3-10.26-2.51-13.96-1.39a1.12 1.12 0 1 1-.65-2.15c4.25-1.29 11.31-1.04 15.76 1.6a1.12 1.12 0 1 1-1.15 1.94z"/>
         </svg>
