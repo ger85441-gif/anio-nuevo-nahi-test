@@ -36,7 +36,8 @@ window.APP_CONFIG = {
     { id: '07', title: 'Durmiendo', img: 'images/07-durmiendo.jpg', pos: 'center 30%' },
     { id: '08', title: 'Jugando Brawl', img: 'images/08-jugando-brawl.jpg', pos: 'center 35%' },
     { id: '09', title: 'Durmiendo yo', img: 'images/09-durmiendo-yo.jpg', pos: 'center 25%' },
-    { id: '10', title: 'River Campeón', img: 'images/10-river-campeon.jpg', pos: 'center 25%' }
+    { id: '10', title: 'River Campeón', img: 'images/10-river-campeon.jpg', pos: 'center 25%' },
+    { id: '11', title: 'Nosotros ♥', img: 'images/11-nosotros.jpg', pos: 'center 22%' }
   ],
 
   // Textos exactos del minijuego de Truco (Escena 7)
