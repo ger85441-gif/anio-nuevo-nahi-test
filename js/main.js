@@ -41,8 +41,8 @@
       for (let i = 0; i < stars.length; i++) {
         const s = stars[i];
         s.phase += s.speed;
-        const a = 0.22 + 0.6 * (0.5 + 0.5 * Math.sin(s.phase));
-        ctx.fillStyle = `rgba(255, 240, 224, ${a.toFixed(3)})`;
+        const a = 0.16 + 0.42 * (0.5 + 0.5 * Math.sin(s.phase));
+        ctx.fillStyle = `rgba(255, 232, 206, ${a.toFixed(3)})`;
         ctx.beginPath();
         ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
         ctx.fill();
@@ -119,11 +119,45 @@
       }
     }
 
+    const IMMERSIVE_SCENES = new Set([2, 6, 19, 20, 21, 22, 23]);
+    const sbHeader = document.getElementById('scrapbook-header');
+
+    function syncScrapbookNav() {
+      document.body.dataset.scene = String(currentScene || 1);
+      document.body.classList.toggle('is-immersive-scene', IMMERSIVE_SCENES.has(currentScene));
+      if (!sbHeader) return;
+      sbHeader.querySelectorAll('[data-nav-scene]').forEach((btn) => {
+        const target = Number(btn.getAttribute('data-nav-scene'));
+        btn.classList.toggle('is-active', target === currentScene);
+      });
+    }
+
     function updateToolbarActive() {
+      syncScrapbookNav();
       if (!toolbarEl) return;
       toolbarEl.querySelectorAll('[data-jump]').forEach((btn) => {
         const num = Number(btn.getAttribute('data-jump'));
         btn.classList.toggle('is-current', num === currentScene);
+      });
+    }
+
+    if (sbHeader) {
+      sbHeader.querySelectorAll('[data-nav-scene]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = Number(btn.getAttribute('data-nav-scene'));
+          if (cfg.TEST_MODE || target <= maxUnlocked) {
+            goToScene(target, Boolean(cfg.TEST_MODE));
+          } else {
+            btn.classList.add('is-locked-pulse');
+            setTimeout(() => btn.classList.remove('is-locked-pulse'), 420);
+          }
+        });
+      });
+      sbHeader.querySelectorAll('[data-nav-music]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const toggle = document.getElementById('spotify-toggle-btn');
+          if (toggle) toggle.click();
+        });
       });
     }
 
@@ -157,6 +191,7 @@
 
     // Build compact Test Toolbar only when TEST_MODE === true
     if (cfg.TEST_MODE && toolbarEl) {
+      document.body.classList.add('has-test-toolbar');
       toolbarEl.hidden = false;
 
       const skipBtn = document.createElement('button');
