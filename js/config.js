@@ -156,3 +156,73 @@ window.RESCATE_CONFIG = {
     deliver: 'Pista: Tocá a Gero (o las rejas de la celda) para entregarle su corazón completo.'
   }
 };
+
+// Configuración editable del minijuego "Operación al Corazón de Gero" (Escena 20)
+window.CIRUGIA_CONFIG = {
+  // Las primeras 8 frases salen garantizadas en los primeros chorros
+  WORDS: [
+    'Nahi te amo',
+    'Nahi te extraño',
+    'Nahi te necesito',
+    'Nahi',
+    'Nahiara',
+    'Amor de mi vida',
+    'Gorda',
+    'Labubu',
+    'Mi lugar seguro',
+    'La más hermosa',
+    'Tus ojos',
+    'Besar tu frente',
+    'Abrazarte',
+    'Tus mates lavados',
+    'Mi dormilona linda',
+    'Mi paz',
+    '20/10',
+    'La mejor maquilladora',
+    'Moto Moto',
+    'Takis Fuego'
+  ],
+  STEPS: [
+    {
+      id: 'stethoscope',
+      icon: '🩺',
+      label: 'Escuchar',
+      taps: 3,
+      bpm: 148,
+      docStart: 'Doctor, el paciente Gero tiene palpitaciones raras. ¡Tocá el corazón para escuchar!',
+      docHit: 'No suena "tum-tum"… ¡suena "Nahi-Nahi"! Sigamos escuchando.'
+    },
+    {
+      id: 'scalpel',
+      icon: '🔪',
+      label: 'Incisión',
+      taps: 4,
+      bpm: 240,
+      docStart: 'Preparando bisturí… tocá o deslizá sobre la línea punteada para abrir.',
+      docHit: '¡Epa! ¡No sale sangre! ¡Están saliendo palabras de Nahi a presión!'
+    },
+    {
+      id: 'flashlight',
+      icon: '🔦',
+      label: 'Revisar',
+      taps: 4,
+      bpm: 999,
+      docStart: 'A ver qué hay adentro con la linterna… tocá el corazón.',
+      docHit: '¡No hay cura! Está llenísimo de Labubu, Takis, paz y amor por Nahiara.'
+    },
+    {
+      id: 'bandaid',
+      icon: '🩹',
+      label: 'Curita',
+      taps: 2,
+      bpm: 0, // 0 => ∞ ♥
+      docStart: 'No hace falta coserlo, ya funciona perfecto. Poné la curita de corazón.',
+      docHit: '¡Cirugía completada! Mirá el parte médico oficial.'
+    }
+  ],
+  REPORT: {
+    patient: 'Gero',
+    bloodType: 'Nahi+',
+    diagnosis: 'Corazón 100% lleno de Nahi. En vez de sangre circula puro amor por vos. Sin cura posible (ni ganas de curarlo).'
+  }
+};
